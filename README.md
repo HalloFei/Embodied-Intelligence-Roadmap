@@ -2,7 +2,7 @@
 
 **把具身智能，学成一门手艺。** 一份从基础闭环走到求职证据的交互式学习路线。
 
-[**打开交互式地图 →**](dist/index.html)
+[**打开在线地图 →**](https://hallofei.github.io/Embodied-Intelligence-Roadmap/)
 
 **作者：** [HalloFei](https://github.com/HalloFei) · **许可：** 代码 MIT，内容 CC BY 4.0
 
