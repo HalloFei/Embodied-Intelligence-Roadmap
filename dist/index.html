@@ -1,0 +1,2989 @@
+<!doctype html>
+<!-- Generated from src/ by scripts/build.py. Edit the sources, not this file. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>具身智能实操地图 · 从读到做的 13 个任务</title>
+<meta name="description" content="从大一零基础到能投递具身智能岗位：13 个可验收任务、24 道口试、15 个开放项目与可勾选的实操证据。单文件离线交互学习地图。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23124c43'/%3E%3Cpath d='M15 45V19h13c10 0 15 5 15 13s-5 13-15 13H15zm10-8h4c4 0 6-2 6-5s-2-5-6-5h-4v10z' fill='%23f4f0e6'/%3E%3Ccircle cx='48' cy='18' r='5' fill='%23f2c659'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   Embodied intelligence field guide
+   Single-file, offline, no external assets.
+   ============================================================ */
+:root{
+  --paper:#f4f0e6;
+  --paper-2:#fbf8f0;
+  --paper-3:#eeeadf;
+  --ink:#15211d;
+  --ink-2:#34453e;
+  --muted:#647168;
+  --line:#d9d1c2;
+  --line-dark:#a89f8d;
+  --green:#124c43;
+  --green-2:#1c6b60;
+  --mint:#d9eae4;
+  --orange:#d45732;
+  --orange-2:#f1b18f;
+  --gold:#f2c659;
+  --yellow-bg:#fcf4d9;
+  --yellow-line:#d9c479;
+  --blue:#315f96;
+  --purple:#6d558c;
+  --red:#b54237;
+  --shadow:0 1px 0 rgba(21,33,29,.05), 0 24px 54px -36px rgba(21,33,29,.35);
+  --shadow-strong:8px 8px 0 rgba(21,33,29,.92);
+  --sans:"Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;
+  --serif:"STSong","Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,serif;
+  --mono:"Cascadia Code","SFMono-Regular",Consolas,ui-monospace,monospace;
+  --max:1240px;
+  --radius:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{
+  margin:0;color:var(--ink);font:16px/1.72 var(--sans);
+  background:
+    radial-gradient(900px 540px at 94% -4%,rgba(242,198,89,.23),transparent 64%),
+    radial-gradient(800px 520px at 2% 26%,rgba(18,76,67,.075),transparent 62%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.38;
+  background-image:linear-gradient(rgba(21,33,29,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(21,33,29,.06) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 58%);
+}
+::selection{background:var(--gold);color:var(--ink)}
+h1,h2,h3,h4,h5,p,ul,ol,dl,dd,dt,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--green);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{color:var(--orange)}
+button{font:inherit;color:inherit}
+button:not(:disabled){cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+code{font-family:var(--mono);font-size:.9em;background:rgba(21,33,29,.075);padding:.12em .38em;border-radius:5px;overflow-wrap:anywhere}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.serif{font-family:var(--serif)}
+.mono{font-family:var(--mono)}
+.skip{position:fixed;left:16px;top:-70px;z-index:300;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:0 0 10px 10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip:focus{top:0}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(244,240,230,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(21,33,29,.14)}
+.topbar-inner{display:flex;align-items:center;gap:22px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto;text-decoration:none;color:var(--ink)}
+.brand-glyph{width:40px;height:40px;display:grid;place-items:center;background:var(--green);color:var(--paper-2);border-radius:11px;font:700 21px/1 var(--serif);box-shadow:3px 3px 0 var(--gold)}
+.brand-copy{display:grid;line-height:1.24}
+.brand-copy strong{font-size:15px;letter-spacing:.02em}
+.brand-copy small{font:10px/1.4 var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.topnav{display:flex;align-items:center;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:13px;font-weight:650;padding:7px 10px;border-radius:8px}
+.topnav a:hover{background:rgba(18,76,67,.08);color:var(--green)}
+.progress-pill{flex:0 0 auto;display:flex;align-items:baseline;gap:5px;white-space:nowrap;border:1.5px solid var(--green);border-radius:999px;padding:7px 13px;font:600 12px/1.2 var(--mono);color:var(--green);background:var(--paper-2)}
+.progress-pill b{font-size:16px;color:var(--orange)}
+.progress-pill .sep{opacity:.45}
+
+/* ---------- shared ---------- */
+.section{padding:82px 0 8px}
+.section:last-of-type{padding-bottom:78px}
+.sec-head{max-width:850px;margin-bottom:34px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:13px;font:650 11.5px/1.5 var(--mono);letter-spacing:.13em;color:var(--green-2);text-transform:uppercase}
+.eyebrow .idx{display:inline-grid;place-items:center;min-width:27px;height:25px;padding:0 5px;background:var(--ink);color:var(--paper-2);border-radius:5px;letter-spacing:.02em}
+.sec-head h2{font:700 clamp(31px,4.2vw,54px)/1.16 var(--serif);letter-spacing:-.025em;text-wrap:balance;margin-bottom:14px}
+.sec-head p{max-width:760px;color:var(--ink-2);font-size:16.5px}
+.section--tint{position:relative}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);border-radius:9px;padding:11px 17px;background:var(--paper-2);color:var(--ink);font-weight:700;font-size:14px;line-height:1.2;text-decoration:none;transition:transform .16s,box-shadow .16s,background .16s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
+.btn-primary{background:var(--green);color:var(--paper-2);border-color:var(--green)}
+.btn-primary:hover{background:var(--green-2);color:#fff}
+.btn-ghost{background:transparent}
+.btn-small{padding:8px 12px;font-size:12.5px;border-radius:7px}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn-gold:hover{background:#ffd875;color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border:1px solid var(--line-dark);border-radius:999px;font:600 11.5px/1.45 var(--mono);color:var(--ink-2);background:rgba(251,248,240,.65)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px}
+.callout{border-left:4px solid var(--gold);padding:12px 16px;background:rgba(251,248,240,.65);border-radius:0 10px 10px 0;color:var(--ink-2);font-size:14px}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 26px;position:relative}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,.72fr);gap:62px;align-items:center}
+.hero-copy .eyebrow{color:var(--orange);margin-bottom:20px}
+.hero-copy .eyebrow .idx{background:var(--orange);color:#fff}
+.hero h1{font:700 clamp(46px,6.35vw,92px)/1.055 var(--serif);letter-spacing:-.045em;margin-bottom:23px;text-wrap:balance}
+.hero h1 em{font-style:normal;position:relative;display:inline-block;white-space:nowrap;z-index:0}
+.hero h1 em::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.04em;height:.25em;background:var(--gold);z-index:-1;transform:skewX(-8deg);border-radius:2px}
+.hero-lede{font-size:18px;line-height:1.82;max-width:660px;color:var(--ink-2);margin-bottom:27px}
+.hero-lede strong{color:var(--ink);font-weight:750}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-note{margin-top:16px;color:var(--muted);font-size:12.5px;font-family:var(--mono);letter-spacing:.01em}
+.start-card{position:relative;background:var(--paper-2);border:1.5px solid var(--ink);border-radius:4px;padding:27px 25px 23px;box-shadow:var(--shadow-strong);transform:rotate(1.15deg);transition:transform .25s ease;background-image:radial-gradient(rgba(21,33,29,.10) .7px,transparent .7px);background-size:13px 13px}
+.start-card:hover{transform:rotate(.2deg) translateY(-3px)}
+.start-card::before{content:"";position:absolute;top:-13px;left:37%;width:105px;height:26px;background:rgba(242,198,89,.76);border-left:1px dashed rgba(21,33,29,.2);border-right:1px dashed rgba(21,33,29,.2);transform:rotate(-2.5deg);backdrop-filter:blur(1px)}
+.start-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}
+.start-card-head .k{font:700 11px/1.4 var(--mono);letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.start-card-head .date{font:10.5px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.start-card h2{font:700 27px/1.22 var(--serif);letter-spacing:-.02em;margin-bottom:4px}
+.start-card .sub{font-size:12.5px;color:var(--muted);margin-bottom:17px}
+.start-stats{display:grid;gap:0;border-top:1.5px solid var(--ink);margin-bottom:17px}
+.start-stat{display:grid;grid-template-columns:83px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.start-stat dt{display:flex;align-items:baseline;gap:4px}
+.start-stat dt b{font:700 28px/1 var(--serif);letter-spacing:-.03em}
+.start-stat dt small{font:10px/1.2 var(--mono);color:var(--muted)}
+.start-stat dd{font-size:12.5px;line-height:1.55;color:var(--ink-2)}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;gap:3px;margin:3px 0 15px}
+.loop span{position:relative;text-align:center;font:700 10.5px/1.1 var(--mono);padding:8px 2px;border:1px solid var(--line-dark);border-radius:999px;background:var(--paper);white-space:nowrap}
+.loop span:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);z-index:1}
+.loop span:nth-child(1),.loop span:nth-child(4){background:var(--green);color:var(--paper-2);border-color:var(--green)}
+.loop span:nth-child(3){background:var(--gold);border-color:var(--gold)}
+.start-card-foot{font-size:12.5px;line-height:1.6;color:var(--ink-2);border-top:1px dashed var(--line-dark);padding-top:14px}
+.start-card-foot b{color:var(--orange)}
+.truth-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:55px}
+.truth{border-top:1.5px solid var(--ink);padding:16px 4px 0}
+.truth .n{font:650 11px/1 var(--mono);color:var(--orange);letter-spacing:.08em;display:block;margin-bottom:8px}
+.truth h3{font:700 19px/1.35 var(--serif);margin-bottom:5px}
+.truth p{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+
+/* ---------- route builder ---------- */
+.route-shell{position:relative;overflow:hidden;background:var(--green);color:var(--paper-2);border-radius:24px;padding:31px;box-shadow:0 28px 54px -32px rgba(18,76,67,.72)}
+.route-shell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(120deg,#000,transparent 65%)}
+.route-inner{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:33px;align-items:start}
+.route-controls fieldset{border:0;padding:0;margin:0 0 21px}
+.route-controls legend{padding:0;margin-bottom:10px;color:var(--gold);font:650 11px/1.5 var(--mono);letter-spacing:.10em;text-transform:uppercase}
+.select-row{display:flex;flex-wrap:wrap;gap:8px}
+.select-btn{border:1.5px solid rgba(251,248,240,.35);border-radius:10px;padding:10px 13px;background:rgba(251,248,240,.055);color:var(--paper-2);font-weight:650;font-size:13px;line-height:1.25;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.select-btn:hover{background:rgba(251,248,240,.13);border-color:rgba(251,248,240,.72);transform:translateY(-1px)}
+.select-btn[aria-pressed="true"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.select-btn small{display:block;margin-top:2px;font:10.5px/1.3 var(--mono);opacity:.72}
+.route-how{font-size:12.5px;line-height:1.7;color:rgba(251,248,240,.68);max-width:560px;border-top:1px dashed rgba(251,248,240,.28);padding-top:16px;margin-top:5px}
+.route-live{background:rgba(251,248,240,.09);border:1px solid rgba(251,248,240,.22);border-radius:17px;padding:22px;min-height:100%}
+.route-live .k{font:650 10.5px/1.5 var(--mono);letter-spacing:.10em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+.eta-wrap{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.eta-number{font:700 clamp(58px,7vw,82px)/.95 var(--serif);letter-spacing:-.035em;color:var(--gold)}
+.eta-unit{font:700 21px/1.2 var(--serif);padding-bottom:7px}
+.eta-copy{margin-top:7px;font-size:13px;line-height:1.65;color:rgba(251,248,240,.8)}
+.eta-meta{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 16px}
+.eta-meta .chip{background:rgba(251,248,240,.08);border-color:rgba(251,248,240,.28);color:rgba(251,248,240,.9)}
+.focus-block{border-top:1px solid rgba(251,248,240,.22);padding-top:14px}
+.focus-block h4{font-size:13px;margin-bottom:7px;color:var(--gold)}
+.focus-block p{font-size:12.5px;line-height:1.65;color:rgba(251,248,240,.78);margin-bottom:9px}
+.focus-list{display:flex;flex-wrap:wrap;gap:6px}
+.focus-list span{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(251,248,240,.25);border-radius:7px;padding:5px 7px;font-size:11.5px;line-height:1.4;color:rgba(251,248,240,.92)}
+.focus-list b{font:650 10.5px/1.4 var(--mono);color:var(--gold)}
+.route-start{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:22px;padding-top:19px;border-top:1px solid rgba(251,248,240,.22);font-size:13px;color:rgba(251,248,240,.83)}
+.route-start strong{color:var(--paper-2)}
+.route-start .arrow{color:var(--gold)}
+
+/* ---------- capability stack ---------- */
+.layer-stack{display:grid;gap:9px}
+.layer{display:grid;grid-template-columns:66px minmax(160px,220px) 1fr auto;gap:18px;align-items:center;padding:18px 20px 18px 0;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;position:relative;overflow:hidden;transition:transform .17s,border-color .17s,box-shadow .17s}
+.layer:hover{transform:translateX(4px);border-color:var(--line-dark);box-shadow:var(--shadow)}
+.layer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--layer-color,var(--green))}
+.layer .layer-n{font:700 29px/1 var(--serif);text-align:center;color:var(--layer-color,var(--green));letter-spacing:-.04em}
+.layer .layer-name{font:700 19px/1.35 var(--serif)}
+.layer .layer-name small{display:block;font:600 10px/1.5 var(--mono);letter-spacing:.06em;color:var(--muted);margin-top:3px;text-transform:uppercase}
+.layer .layer-question{font-size:13px;color:var(--ink-2);line-height:1.65}
+.layer .layer-question b{display:block;font-weight:700;color:var(--ink);font-size:12px;margin-bottom:1px}
+.layer .layer-missions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.layer .layer-missions a{text-decoration:none;font:650 10.5px/1.4 var(--mono);border:1px solid var(--line-dark);border-radius:6px;padding:4px 6px;color:var(--ink-2);background:var(--paper)}
+.layer .layer-missions a:hover{border-color:var(--green);color:var(--green)}
+.scope-note{margin-top:15px;border:1px dashed var(--line-dark);border-radius:11px;padding:13px 16px;font-size:12.5px;line-height:1.72;color:var(--ink-2);background:rgba(251,248,240,.46)}
+.scope-note b{font:650 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--orange);margin-right:8px}
+
+/* ---------- missions ---------- */
+.roadmap-strip{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 13px;margin-bottom:18px;scrollbar-width:thin}
+.road-item{flex:0 0 auto;display:flex;align-items:center;gap:7px;text-decoration:none;border:1px solid var(--line-dark);border-radius:999px;background:rgba(251,248,240,.56);padding:6px 10px 6px 7px;font-size:11.5px;line-height:1.3;color:var(--ink-2);white-space:nowrap;transition:background .15s,border-color .15s}
+.road-item .dot{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper-2);font:650 9.5px/1 var(--mono)}
+.road-item:hover{border-color:var(--green);background:var(--paper-2)}
+.road-item.is-done{border-color:var(--green);background:var(--mint);color:var(--green)}
+.road-item.is-done .dot{background:var(--green)}
+.act{margin-top:37px}
+.act-head{display:flex;align-items:flex-start;gap:15px;padding:0 2px 15px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.act-roman{flex:0 0 auto;display:grid;place-items:center;min-width:48px;height:48px;border-radius:11px;background:var(--act-color,var(--green));color:var(--paper-2);font:700 20px/1 var(--serif);letter-spacing:-.02em;box-shadow:3px 3px 0 rgba(21,33,29,.9)}
+.act-copy{min-width:0;flex:1}
+.act-copy .act-kicker{display:block;font:650 10.5px/1.5 var(--mono);letter-spacing:.10em;color:var(--muted);text-transform:uppercase;margin-bottom:2px}
+.act-copy h3{font:700 26px/1.25 var(--serif);letter-spacing:-.015em}
+.act-copy p{font-size:13px;line-height:1.6;color:var(--ink-2);margin-top:3px}
+.act-meta{flex:0 0 auto;text-align:right;display:grid;gap:6px;justify-items:end;padding-top:2px}
+.act-meta .hours{font:650 11.5px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.act-progress{display:flex;align-items:center;gap:8px;font:600 10.5px/1.3 var(--mono);color:var(--muted);white-space:nowrap}
+.act-progress .bar{width:82px;height:6px;background:rgba(21,33,29,.1);border-radius:99px;overflow:hidden}
+.act-progress .bar i{display:block;width:0%;height:100%;background:var(--act-color,var(--green));border-radius:inherit;transition:width .25s}
+.act-progress b{color:var(--act-color,var(--green))}
+.mission-list{display:grid;gap:11px}
+.mission{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(21,33,29,.03);transition:border-color .17s,box-shadow .17s}
+.mission:hover{border-color:var(--line-dark)}
+.mission[open]{border-color:var(--line-dark);box-shadow:var(--shadow)}
+.mission.is-focus{border-color:var(--act-color,var(--green))}
+.mission.is-done{box-shadow:inset 4px 0 0 var(--green)}
+.mission summary{list-style:none;display:grid;grid-template-columns:52px minmax(0,1fr) auto auto 24px;gap:14px;align-items:center;padding:17px 18px;cursor:pointer;user-select:none}
+.mission summary::-webkit-details-marker{display:none}
+.mission-no{display:grid;place-items:center;width:46px;height:46px;border-radius:10px;background:var(--act-color,var(--green));color:var(--paper-2);font:650 13px/1 var(--mono);letter-spacing:.02em}
+.mission-title{min-width:0}
+.mission-title .mini-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:4px;font:650 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.focus-flag{color:var(--orange);letter-spacing:0;text-transform:none;border:1px solid rgba(212,87,50,.35);border-radius:999px;padding:1px 7px;background:rgba(212,87,50,.07)}
+.mission:not(.is-focus) .focus-flag{display:none}
+.mission-title h4{font:700 21px/1.32 var(--serif);letter-spacing:-.01em}
+.mission-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 10px;max-width:290px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.mission-meta .mh{font:650 11px/1.4 var(--mono);color:var(--ink-2);white-space:nowrap}
+.mission-meta .pr{white-space:normal;text-align:right;max-width:210px}
+.mission-status{font:650 11px/1.4 var(--mono);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 8px;color:var(--muted);background:var(--paper)}
+.mission.is-done .mission-status{background:var(--mint);border-color:#9cc4b8;color:var(--green)}
+.mission-plus{position:relative;width:20px;height:20px;justify-self:end}
+.mission-plus::before,.mission-plus::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .18s}
+.mission-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.mission[open] .mission-plus::after{transform:translate(-50%,-50%) rotate(0deg)}
+.mission-body{border-top:1px dashed var(--line);padding:21px 22px 22px 84px;min-width:0}
+.mission-cols{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(250px,.76fr);gap:27px;align-items:start}
+.mission-cols > *{min-width:0}
+.prose-block{min-width:0}
+.sol-scroll{max-width:100%}
+.prose-block + .prose-block{margin-top:19px}
+.mini-title{display:flex;align-items:center;gap:9px;font:700 13px/1.45 var(--sans);letter-spacing:.02em;margin-bottom:9px}
+.mini-title::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.mini-title .en{font:650 10px/1.4 var(--mono);color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.problem-text{font-size:14.5px;line-height:1.78;color:var(--ink-2)}
+.q-list{display:grid;gap:7px;counter-reset:q}
+.q-list li{position:relative;padding-left:25px;font-size:13.5px;line-height:1.67;color:var(--ink-2);counter-increment:q}
+.q-list li::before{content:"Q" counter(q);position:absolute;left:0;top:.18em;font:650 10px/1.6 var(--mono);color:var(--orange);letter-spacing:-.03em}
+.scroll-hint{display:none}
+.sol-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:3px}
+.sol-table{width:100%;border-collapse:collapse;min-width:610px;background:rgba(244,240,230,.45)}
+.sol-table th{text-align:left;font:650 10.5px/1.5 var(--mono);letter-spacing:.05em;color:var(--muted);padding:9px 11px;background:var(--paper-3);border-bottom:1px solid var(--line);white-space:nowrap}
+.sol-table td{padding:12px 11px;font-size:12.5px;line-height:1.65;color:var(--ink-2);vertical-align:top;border-bottom:1px solid var(--line)}
+.sol-table tr:last-child td{border-bottom:0}
+.sol-table td:first-child{width:24%;font-weight:700;color:var(--ink)}
+.sol-table td:nth-child(2){width:41%}
+.sol-table td:nth-child(3){width:35%}
+.side-box{background:var(--paper-3);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:15px 16px;font-size:13px;line-height:1.7;color:var(--ink-2)}
+.side-box + .side-box{margin-top:13px}
+.side-box .mini-title{margin-bottom:6px}
+.side-box ul{display:grid;gap:5px}
+.side-box li{position:relative;padding-left:14px}
+.side-box li::before{content:"·";position:absolute;left:2px;top:0;font-weight:800;color:var(--orange)}
+.side-box .project-caption{font-size:11.5px;color:var(--muted);margin-top:9px}
+.project-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.project-link{display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-size:11.5px;font-weight:650;line-height:1.5;padding:5px 8px;border:1px solid var(--line-dark);border-radius:7px;background:var(--paper-2);color:var(--ink-2)}
+.project-link:hover{border-color:var(--green);color:var(--green)}
+.project-link svg{width:10px;height:10px;flex:0 0 auto}
+.learn-tags{margin-top:7px}
+.learn-tags .tag-row{gap:5px}
+.learn-tags .chip{font:600 11.5px/1.5 var(--sans);border-color:var(--line);background:var(--paper-2);border-radius:6px;padding:3px 7px}
+.evidence-box{margin-top:19px;background:var(--yellow-bg);border:1.5px solid var(--yellow-line);border-radius:12px;padding:16px 17px 13px}
+.evidence-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:7px;margin-bottom:8px}
+.evidence-head h4{display:flex;align-items:center;gap:8px;font:700 14px/1.4 var(--sans)}
+.evidence-head h4 .ico{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:50%;background:var(--green);color:var(--paper-2);font-size:12px}
+.evidence-head small{font-size:11px;color:#756334;font-family:var(--mono)}
+.proof{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:11px 7px;margin:0 -7px;border-top:1px dashed rgba(117,99,52,.3);cursor:pointer;border-radius:8px}
+.proof:hover{background:rgba(255,255,255,.32)}
+.proof input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:4px 0 0;border:1.5px solid var(--ink-2);border-radius:5px;background:var(--paper-2);display:grid;place-items:center;flex:0 0 auto;cursor:pointer}
+.proof input::after{content:"";width:9px;height:5px;border-left:2.2px solid var(--paper-2);border-bottom:2.2px solid var(--paper-2);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.proof input:checked{background:var(--green);border-color:var(--green)}
+.proof input:checked::after{opacity:1}
+.proof-text{display:block;font-size:13.5px;line-height:1.67;font-weight:650;color:var(--ink)}
+.proof input:checked + .proof-copy .proof-text{color:var(--ink-2)}
+.proof-copy{display:block}
+.proof-proof{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:#73623a}
+.proof-proof b{font:650 10px/1.3 var(--mono);letter-spacing:.04em;color:#73623a;margin-right:4px}
+
+/* ---------- projects ---------- */
+.project-toolbar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 19px}
+.filter-btn{border:1.5px solid var(--line-dark);background:rgba(251,248,240,.58);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:650;line-height:1.4;color:var(--ink-2);transition:background .15s,border-color .15s,color .15s}
+.filter-btn:hover{border-color:var(--green);color:var(--green)}
+.filter-btn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--paper-2)}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.project-card{display:flex;flex-direction:column;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:19px;min-height:100%;transition:transform .16s,box-shadow .16s,border-color .16s}
+.project-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-dark)}
+.project-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.project-kind{font:650 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--orange);text-transform:uppercase}
+.project-role{font-size:10.5px;line-height:1.4;font-weight:650;color:var(--green);background:var(--mint);border-radius:5px;padding:3px 7px;white-space:nowrap}
+.project-card h3{font:700 25px/1.2 var(--serif);letter-spacing:-.025em;margin-bottom:3px}
+.project-card h3 a{text-decoration:none;color:var(--ink)}
+.project-card h3 a:hover{color:var(--orange)}
+.project-why{font-size:13px;line-height:1.67;color:var(--ink-2);margin-bottom:12px}
+.project-first{font-size:12.5px;line-height:1.65;color:var(--ink-2);background:var(--paper-3);border-radius:9px;padding:10px 11px;margin-bottom:12px}
+.project-first b{display:block;font:650 10px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:3px}
+.project-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.project-foot .chip{font-size:10px;padding:3px 7px;line-height:1.5}
+.project-gate{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.gate{display:inline-flex;align-items:center;font-size:10.5px;line-height:1.4;font-weight:650;color:#5a664e;background:#eef0dc;border-radius:5px;padding:3px 7px}
+.gate.gpu{color:#6c4e26;background:#f4e7cf}
+.gate.hardware{color:#6d3946;background:#f0dfe4}
+
+/* ---------- frontier ---------- */
+.frontier-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.frontier-card{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:21px 21px 18px;display:flex;flex-direction:column}
+.frontier-index{font:650 10.5px/1.4 var(--mono);letter-spacing:.08em;color:var(--orange);margin-bottom:6px}
+.frontier-card h3{font:700 23px/1.3 var(--serif);letter-spacing:-.01em;margin-bottom:13px}
+.frontier-now,.frontier-open{padding:11px 13px;border-radius:10px;font-size:12.5px;line-height:1.67;color:var(--ink-2)}
+.frontier-now{background:var(--mint);margin-bottom:8px}
+.frontier-open{background:var(--paper-3)}
+.frontier-now b,.frontier-open b{display:block;font:650 10px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.frontier-now b{color:var(--green)}
+.frontier-open b{color:var(--orange)}
+.frontier-foot{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:9px;align-items:center;font-size:11.5px;color:var(--muted)}
+.frontier-foot a{font-weight:650;text-decoration:none;white-space:nowrap}
+.frontier-foot a:hover{text-decoration:underline}
+
+/* ---------- viva ---------- */
+.viva-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:13px;padding:16px 19px;margin-bottom:15px}
+.viva-status{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.viva-status b{font:700 28px/1 var(--serif);color:var(--green);letter-spacing:-.03em}
+.viva-status .sub{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.viva-actions{display:flex;flex-wrap:wrap;gap:8px}
+.viva-grid{columns:2;column-gap:10px}
+.viva-card{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .16s,box-shadow .16s;break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 10px}
+.viva-card[open]{border-color:var(--line-dark);box-shadow:var(--shadow)}
+.viva-card.is-mastered{border-color:#9cc4b8;box-shadow:inset 4px 0 0 var(--green)}
+.viva-card.is-stuck{border-color:#e3b7ab;box-shadow:inset 4px 0 0 var(--orange)}
+.viva-card summary{list-style:none;display:grid;grid-template-columns:41px minmax(0,1fr) 20px;gap:10px;align-items:start;padding:15px 15px;cursor:pointer;user-select:none}
+.viva-card summary::-webkit-details-marker{display:none}
+.viva-no{display:inline-grid;place-items:center;width:37px;height:28px;border:1px solid var(--line-dark);border-radius:7px;font:650 10px/1 var(--mono);color:var(--muted);margin-top:1px}
+.viva-card.is-mastered .viva-no{background:var(--mint);border-color:#9cc4b8;color:var(--green)}
+.viva-q{display:block;font-size:14px;line-height:1.6;font-weight:700;color:var(--ink)}
+.viva-stage{display:block;margin-top:4px;font:600 10.5px/1.45 var(--mono);letter-spacing:.03em;color:var(--muted)}
+.viva-chev{width:18px;height:18px;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);margin:5px 3px 0 0;transition:transform .18s}
+.viva-card[open] .viva-chev{transform:rotate(225deg);margin-top:12px}
+.viva-answer{padding:0 16px 16px 66px;border-top:1px dashed var(--line);margin-top:0;padding-top:13px}
+.viva-answer .label{font:650 10px/1.4 var(--mono);letter-spacing:.08em;color:var(--green);text-transform:uppercase;margin-bottom:5px}
+.viva-answer p{font-size:13px;line-height:1.76;color:var(--ink-2)}
+.viva-rate{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.rate-btn{border:1px solid var(--line-dark);background:var(--paper);border-radius:8px;padding:7px 10px;font-size:12px;font-weight:650;color:var(--ink-2);line-height:1.3}
+.rate-btn:hover{border-color:var(--green);color:var(--green)}
+.rate-btn[aria-pressed="true"][data-rating="ok"]{background:var(--green);border-color:var(--green);color:var(--paper-2)}
+.rate-btn[aria-pressed="true"][data-rating="stuck"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.viva-tip{margin-top:13px;font-size:12px;color:var(--muted);line-height:1.7}
+
+/* ---------- careers & dashboard ---------- */
+.role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:22px}
+.role-card{position:relative;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.role-card .role-no{font:650 10.5px/1.4 var(--mono);color:var(--orange);letter-spacing:.07em;margin-bottom:7px}
+.role-card h3{font:700 23px/1.3 var(--serif);margin-bottom:8px}
+.role-card p{font-size:13px;line-height:1.7;color:var(--ink-2);margin-bottom:8px}
+.role-card p b{color:var(--ink)}
+.role-card .plus{font-size:12px;line-height:1.65;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.dash{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start;margin-top:23px}
+.dash-panel{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.dash-panel h3{font:700 23px/1.3 var(--serif);margin-bottom:4px}
+.dash-panel .dash-sub{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.dash-big{display:flex;align-items:baseline;gap:7px;margin-bottom:14px}
+.dash-big b{font:700 51px/1 var(--serif);letter-spacing:-.04em;color:var(--green)}
+.dash-big span{font:650 12px/1.4 var(--mono);color:var(--muted)}
+.dash-row{display:grid;grid-template-columns:minmax(120px,1.05fr) 1fr auto;gap:11px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.dash-row .dn{font-size:12.5px;font-weight:650}
+.dash-row .dbar{height:7px;border-radius:99px;background:rgba(21,33,29,.08);overflow:hidden}
+.dash-row .dbar i{display:block;height:100%;width:0%;background:var(--green);border-radius:inherit;transition:width .25s}
+.dash-row .dv{font:600 10.5px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.dash-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.dash-note{font-size:11.5px;line-height:1.68;color:var(--muted)}
+.dash-note code{font-size:.86em}
+.mini-boundary{margin-top:14px;border-left:3px solid var(--orange);padding-left:12px;font-size:12px;line-height:1.68;color:var(--ink-2)}
+.finish{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:31px;padding-top:23px;border-top:1.5px solid var(--ink)}
+.finish h3{font:700 33px/1.2 var(--serif);letter-spacing:-.02em;margin-bottom:8px}
+.finish p{font-size:13.5px;line-height:1.72;color:var(--ink-2);margin-bottom:11px}
+.finish .not-list{display:grid;gap:7px}
+.finish .not-list li{position:relative;padding-left:20px;font-size:12.5px;line-height:1.68;color:var(--ink-2)}
+.finish .not-list li::before{content:"×";position:absolute;left:2px;top:0;color:var(--orange);font-weight:800}
+.finish .first-14{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+.finish .first-14 h4{font:700 20px/1.3 var(--serif);margin-bottom:9px}
+.finish .first-14 ol{display:grid;gap:9px;counter-reset:step}
+.finish .first-14 li{position:relative;padding-left:29px;font-size:12.5px;line-height:1.65;color:var(--ink-2);counter-increment:step}
+.finish .first-14 li::before{content:counter(step);position:absolute;left:0;top:1px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:var(--paper-2);font:650 10px/1 var(--mono)}
+
+/* ---------- footer / toast ---------- */
+footer{border-top:1px solid rgba(21,33,29,.2);padding:27px 0 38px;background:rgba(238,234,223,.5)}
+.footer-grid{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
+footer p{font-size:11.5px;line-height:1.75;color:var(--muted);max-width:790px}
+footer b{color:var(--ink-2)}
+.footer-mark{font:700 25px/1 var(--serif);color:var(--green);text-align:right}
+.footer-mark small{display:block;font:10px/1.5 var(--mono);letter-spacing:.08em;color:var(--muted);margin-top:5px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:300;background:var(--ink);color:var(--paper-2);border-radius:999px;padding:10px 17px;font-size:12.5px;line-height:1.5;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1050px){
+  .hero-grid{gap:38px}
+  .hero h1{font-size:clamp(44px,6.2vw,72px)}
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mission-meta .pr{display:none}
+  .layer{grid-template-columns:58px 190px 1fr;gap:14px}
+  .layer .layer-missions{grid-column:3;justify-content:flex-start}
+  .route-inner{gap:22px}
+}
+@media (max-width:860px){
+  .wrap{width:min(var(--max),calc(100% - 32px))}
+  .topbar-inner{min-height:62px;gap:12px}
+  .brand-copy small{display:none}
+  .brand-glyph{width:36px;height:36px;font-size:19px}
+  .topnav{gap:0}
+  .topnav a{padding:7px 8px;font-size:12px}
+  .progress-pill{padding:6px 10px;font-size:10.5px}
+  .progress-pill .label-long{display:none}
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:1fr;gap:35px}
+  .hero h1{font-size:clamp(46px,10vw,78px);max-width:700px}
+  .hero-lede{font-size:16.5px}
+  .start-card{max-width:540px;margin:0 auto;transform:rotate(.5deg)}
+  .truth-strip{grid-template-columns:1fr;margin-top:38px;gap:14px}
+  .truth{display:grid;grid-template-columns:36px 1fr;column-gap:10px}
+  .truth .n{grid-row:span 2;margin:4px 0 0}
+  .truth h3{margin-bottom:1px}
+  .section{padding-top:64px}
+  .route-inner,.dash,.finish{grid-template-columns:minmax(0,1fr)}
+  .verdict{grid-template-columns:1fr;gap:8px;padding:20px}
+  .verdict .mark{font-size:30px}
+  .route-shell{padding:24px}
+  .layer{grid-template-columns:50px 1fr;gap:5px 13px;padding:15px 16px 15px 0}
+  .layer .layer-n{grid-row:span 2;font-size:25px}
+  .layer .layer-question{grid-column:2}
+  .layer .layer-missions{grid-column:2}
+  .mission-body{padding-left:23px}
+  .mission-cols{grid-template-columns:minmax(0,1fr);gap:18px}
+  .scroll-hint{display:block;margin:0 0 6px;color:var(--muted);font:600 10.5px/1.55 var(--mono)}
+  .mission summary{grid-template-columns:46px minmax(0,1fr) auto 20px;gap:11px;padding:14px}
+  .mission-meta{display:none}
+  .mission-status{font-size:10.5px;padding:4px 7px}
+  .frontier-grid,.role-grid{grid-template-columns:1fr}
+  .viva-grid{columns:1}
+  .viva-answer{padding-left:66px}
+}
+@media (max-width:620px){
+  body{font-size:15px}
+  .wrap{width:min(var(--max),calc(100% - 24px))}
+  .brand-copy strong{font-size:13.5px}
+  .progress-pill{font-size:0;gap:0;padding:6px 9px}
+  .progress-pill b,.progress-pill .sep,.progress-pill [data-total-evidence]{font-size:11.5px}
+  .progress-pill [data-total-evidence]{display:inline}
+  .sec-head h2{font-size:32px}
+  .sec-head p{font-size:14.5px}
+  .hero h1{font-size:clamp(42px,12vw,62px)}
+  .hero-lede{font-size:15.5px}
+  .hero-actions .btn{padding:10px 13px;font-size:13px}
+  .start-card{padding:23px 19px 19px}
+  .start-card h2{font-size:24px}
+  .start-stat{grid-template-columns:74px 1fr}
+  .start-stat dt b{font-size:25px}
+  .route-live,.dash-panel,.role-card{padding:18px}
+  .gap-grid{grid-template-columns:1fr}
+  .route-shell{padding:19px}
+  .select-btn{font-size:12px;padding:9px 11px}
+  .layer .layer-name{font-size:17px}
+  .mission-title h4{font-size:18px}
+  .mission summary{grid-template-columns:40px minmax(0,1fr) auto 16px;gap:8px;padding:12px 11px}
+  .mission-no{width:36px;height:36px;font-size:11px}
+  .mission-plus{width:16px}
+  .mission-plus::before,.mission-plus::after{width:12px}
+  .mission-body{padding:16px 14px 16px}
+  .evidence-box{padding:13px 12px 10px}
+  .proof{padding:10px 4px;margin:0 -4px}
+  .project-grid{grid-template-columns:1fr}
+  .viva-card summary{padding:13px 12px;grid-template-columns:36px minmax(0,1fr) 16px;gap:8px}
+  .viva-no{width:33px}
+  .viva-answer{padding:12px 13px 14px}
+  .act-head{gap:10px;flex-wrap:wrap}
+  .act-copy h3{font-size:23px}
+  .act-meta{margin-left:auto}
+  .act-progress .bar{width:61px}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-mark{text-align:left}
+  .finish h3{font-size:28px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  body::before,.topbar,.toast,.dash-actions,.project-toolbar,.hero-actions,.viva-actions{display:none!important}
+  .wrap{width:100%}
+  .section{padding-top:24px;break-inside:avoid}
+  .mission,.project-card,.frontier-card,.viva-card,.role-card,.route-shell{box-shadow:none!important}
+  .mission[open],.viva-card[open]{break-inside:avoid}
+  a{color:#000;text-decoration:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="具身智能实操地图，回到顶部">
+      <span class="brand-glyph" aria-hidden="true">具</span>
+      <span class="brand-copy"><strong>具身智能 · 实操地图</strong><small>FIELD MANUAL / 2026.12</small></span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#route">路线</a>
+      <a href="#missions">任务</a>
+      <a href="#projects">项目</a>
+      <a href="#frontier">前沿</a>
+      <a href="#viva">口试</a>
+      <a href="#career">作品</a>
+    </nav>
+    <div class="progress-pill" title="过关证据的勾选数量；进度只保存在当前浏览器">
+      <span class="label-long">已存证</span><b data-nav-done>0</b><span class="sep">/</span><span data-total-evidence>26</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="idx">00</span> Embodied intelligence · a field guide for builders</p>
+          <h1>把具身智能，<br>学成一门<em>手艺</em>。</h1>
+          <p class="hero-lede">具身智能，就是让有身体（真实或仿真）的智能体，在约束下看见、决策、行动，再用反馈修正。下面这条路线带你从大一零基础，到能投递、能面试、能把策略送进真实世界；它不是一张“读完就变强”的论文清单，而是一条由<strong>问题、约束、解法、动手交付和可核验证据</strong>串起来的闭环路线：13 个编号任务（M01–M13），约 486 个核心投入小时，再加上你亲自跑出来的结果。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#route">规划我的路线 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#mission-M01">直接从 M01 开始</a>
+          </div>
+          <p class="hero-note">单文件 · 可离线 · 进度只存在本机 · 信息快照 2026-12-21</p>
+        </div>
+
+        <aside class="start-card" aria-label="路线速览">
+          <div class="start-card-head">
+            <span class="k">路线速览 / At a glance</span>
+            <span class="date">FIELD MANUAL 2026.12</span>
+          </div>
+          <h2>从闭环，到作品</h2>
+          <p class="sub">通用路线，不假设你的学校、专业、设备或阅读清单。</p>
+          <div class="loop" aria-hidden="true"><span>世界</span><span>观测</span><span>策略</span><span>动作</span><span>再看</span></div>
+          <dl class="start-stats">
+            <div class="start-stat"><dt><b>13</b><small>个</small></dt><dd>编号任务：从坐标、控制与强化学习，走到示范学习、视觉—语言—动作模型（Vision-Language-Action model, VLA）、仿真到现实（Simulation-to-Reality, Sim2Real）与真机</dd></div>
+            <div class="start-stat"><dt><b>486</b><small>h</small></dt><dd>核心投入估算：只用于排期，不是能力保证；补课、等设备与求职另算</dd></div>
+            <div class="start-stat"><dt><b>26</b><small>条</small></dt><dd>可勾选的过关证据：每条都要有代码、日志、图表、视频或现场解释作支撑</dd></div>
+          </dl>
+          <p class="start-card-foot">不先问“我读过什么”，而问“我能交付什么”。从 <b>M01</b> 开始，一路把证据攒到 <b>M13</b>。</p>
+        </aside>
+      </div>
+
+      <div class="truth-strip" aria-label="三个设计原则">
+        <article class="truth"><span class="n">01 / 顺序</span><h3>先闭环，再堆模型</h3><p>先让控制、强化学习与评测跑通，再学示范学习和基础模型。每关先交最小闭环，再补理论深度。</p></article>
+        <article class="truth"><span class="n">02 / 证据</span><h3>每条能力都要有产物</h3><p>不能只写“了解”或“熟悉”。代码、实验曲线、失败视频、真机日志，或者当场讲清的推导，才是可以查的证据。</p></article>
+        <article class="truth"><span class="n">03 / 竞争力</span><h3>作品比书单更响</h3><p>一个可复现旗舰仓库、一次诚实的迁移报告、一段演示、能扛住追问的口试，把“我学过”变成别人能核验的证据。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="route">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">01</span> Route builder</p>
+        <h2>先选方向，再算一笔诚实的投入账</h2>
+        <p>三条方向共用同一套 13 关主干，不跳过控制、学习、迁移与交付；选择只改变“哪些任务加练、旗舰作品怎么选题”。时间是排期估算，不是能力保证。</p>
+      </div>
+      <div id="route-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">02</span> Capability stack</p>
+        <h2>五层能力栈：从世界的约束，到可复核的证据</h2>
+        <p>遇到一个新名词时，把它放回这五层里的某一层、再问它替哪一层补了什么缺口。这样你记住的不是一串方法名，而是一张有因果关系的图。</p>
+      </div>
+      <div id="layers"></div>
+    </div>
+  </section>
+
+  <section class="section" id="missions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">03</span> Thirteen missions</p>
+        <h2>13 个任务，把“知道”改写成“做到”</h2>
+        <p>每张卡都按同一口径展开：真实问题 → 面试会问什么 → 约束 → 公开解法与边界 → 动手交付 → 口语化验收证据。先按编号走，再按你的岗位方向加练；不必一次把所有细节背完。</p>
+      </div>
+      <div id="roadmap-strip" class="roadmap-strip" aria-label="十三个任务快速跳转"></div>
+      <div id="missions-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">04</span> Open projects</p>
+        <h2>开放项目：用真的代码库练，不用模拟的玩具题</h2>
+        <p>下面 15 个入口按学习梯度选，不按 star 数。标签会提醒你是否需要中央处理器（Central Processing Unit, CPU）、GPU 或真实硬件；不要全部安装，每个阶段最多主用一个，其他留作对照。项目能力与门槛按 2026-12-21 读到的官方 README 概述；安装前以最新文档为准。</p>
+      </div>
+      <div id="projects-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="frontier">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">05</span> Frontier compass</p>
+        <h2>前沿不是名词竞赛，是七条还没结案的争论</h2>
+        <p>这一领域有很多相邻但不同的问题。下面用“现在已经有什么 / 还没解决什么”来压缩常见争论，不重复摘要；每条都指回能让你亲手碰它的任务。</p>
+      </div>
+      <div id="frontiers"></div>
+    </div>
+  </section>
+
+  <section class="section" id="viva">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">06</span> Oral defense</p>
+        <h2>先别翻答案：24 道口试，测的是能不能当场讲清</h2>
+        <p>每道题先自己用 60–90 秒回答，再看答题骨架。不要背逐字答案；能用自己的话给出定义、条件、代价和一个例子，才算“能讲清”。判断结果只保存在本机，供你复盘。</p>
+      </div>
+      <div id="viva-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="career">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">07</span> Proof &amp; applications</p>
+        <h2>把作品变成面试通行证，而不是“我学过”</h2>
+        <p>“竞争性”不是修完一门课，而是能在某一类岗位上拿出可核验的信号。下面是四种常见岗位族的准备重点；具体公司会看论文、实习、学历、开源和团队匹配，本页不作录用保证。</p>
+      </div>
+      <div id="careers"></div>
+      <div id="dashboard"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p><b>证据与边界。</b>本页是通用学习路线，不假设读者的学校、专业、设备或阅读经历，也不以读过哪些材料来定义起点；起点由你的先修水平、设备条件和目标岗位决定。项目能力与硬件门槛依据 2026-12-21 获取的官方 README / 主页概述，未声称本页作者复现过这些项目。486 小时与周数是排期估算，不含补课、等设备、算力排队和求职时间，不构成录用保证或安全认证。项目接口、安装方式和资源要求会变，以你打开时的官方文档为准。<br><b>使用方式。</b>页面无外部依赖；进度存在当前浏览器的本地存储。换设备前用页面底部“导出进度”带走 JSON。</p>
+    </div>
+    <div class="footer-mark" aria-hidden="true">具身<br>手册<small>READ · BUILD · DEFEND</small></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="guide-data" type="application/json">
+{
+  "meta": {
+    "title": "具身智能实操地图",
+    "asOf": "2026-12-21",
+    "totalHours": 486
+  },
+  "tracks": {
+    "learning": {
+      "name": "机器人学习与视觉—语言—动作模型",
+      "short": "学习与 VLA",
+      "blurb": "把示范、策略和大模型接成可训练、可评测的闭环。",
+      "add": "多花时间在 M06–M07 的 VLA 适配与论文拆解，M10 的推理时序，以及 M12 选“策略微调 / VLA 复现”型作品。",
+      "role": "对应岗位族：机器人学习算法、VLA / 操作策略、应用研究。"
+    },
+    "sim2real": {
+      "name": "仿真到现实迁移与机器人软件",
+      "short": "仿真到现实",
+      "blurb": "把仿真、系统辨识、标定、时延和安全接成可靠的物理闭环。",
+      "add": "多花时间在 M08 的系统辨识、M09 的真机、M10 的端到端时序、M11 的安全与压力测试，以及 M12 的 SO-101 迁移型作品。",
+      "role": "对应岗位族：仿真平台、Sim2Real、机器人系统 / 部署软件。"
+    },
+    "control": {
+      "name": "控制与强化学习",
+      "short": "控制与强化学习",
+      "blurb": "控制基础打硬，能训练并解释策略，能处理稳定性、约束与鲁棒性。",
+      "add": "多花时间在 M02 的控制、M03 的策略训练、M08 的执行器与延迟、M10 的实时系统，以及 M12 的控制对照更扎实的作品。",
+      "role": "对应岗位族：控制算法、强化学习、运动控制 / 操作控制。"
+    }
+  },
+  "hoursOptions": [
+    6,
+    10,
+    16,
+    24
+  ],
+  "layers": [
+    {
+      "id": "01",
+      "name": "世界与身体",
+      "en": "World & body",
+      "color": "#315f96",
+      "question": "机器人是什么形状、处在哪个坐标系、动作如何改变世界？",
+      "detail": "坐标变换、运动学、雅可比、动力学、接触与执行器限制。没有这一层，“动作”只是没有单位的数。",
+      "missions": [
+        "M01",
+        "M02",
+        "M08"
+      ]
+    },
+    {
+      "id": "02",
+      "name": "控制与决策",
+      "en": "Control & decisions",
+      "color": "#1c6b60",
+      "question": "如何在不完美模型、噪声、限幅和延迟下持续把误差压小？",
+      "detail": "比例—积分—微分控制、线性二次调节、模型预测控制、状态估计、马尔可夫决策过程与强化学习。",
+      "missions": [
+        "M02",
+        "M03",
+        "M10"
+      ]
+    },
+    {
+      "id": "03",
+      "name": "学习与泛化",
+      "en": "Learning & generalization",
+      "color": "#d45732",
+      "question": "如何从示范、奖励和大规模数据里学到能迁移的策略？",
+      "detail": "行为克隆、动作分块、扩散与流匹配策略、视觉—语言—动作模型、跨本体数据与动作表示。",
+      "missions": [
+        "M03",
+        "M04",
+        "M06",
+        "M07"
+      ]
+    },
+    {
+      "id": "04",
+      "name": "迁移与评测",
+      "en": "Transfer & evaluation",
+      "color": "#6d558c",
+      "question": "仿真里成立的东西，凭什么在真机、换场景和长期运行里仍成立？",
+      "detail": "系统辨识、域随机化、标定、模拟到现实 / 现实到仿真评测、固定协议、多种子与分布外压力测试。",
+      "missions": [
+        "M05",
+        "M08",
+        "M09",
+        "M11"
+      ]
+    },
+    {
+      "id": "05",
+      "name": "工程与证据",
+      "en": "Systems & proof",
+      "color": "#946323",
+      "question": "策略如何在时间预算和物理约束内变成一个别人能复现、能质疑、能使用的作品？",
+      "detail": "端到端延迟、动作块与异步执行、量化、失败恢复、安全保护、可复现仓库、技术表达与口试。",
+      "missions": [
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ]
+    }
+  ],
+  "acts": [
+    {
+      "id": "I",
+      "title": "先让闭环转起来",
+      "en": "Control & reinforcement learning",
+      "color": "#315f96",
+      "kicker": "基础闭环",
+      "summary": "坐标、控制、强化学习：先能在仿真里把一件事做成，再谈大模型。",
+      "missions": [
+        "M01",
+        "M02",
+        "M03"
+      ]
+    },
+    {
+      "id": "II",
+      "title": "从示范里学动作",
+      "en": "Learning from demonstrations",
+      "color": "#1c6b60",
+      "kicker": "策略学习",
+      "summary": "不只会写奖励函数：从人的示范里学，并把“成功”定义得别人能复核。",
+      "missions": [
+        "M04",
+        "M05"
+      ]
+    },
+    {
+      "id": "III",
+      "title": "从专用策略到基础模型",
+      "en": "Vision-language-action models",
+      "color": "#d45732",
+      "kicker": "基础模型",
+      "summary": "把预训练、动作表示、数据与实时性放在同一张账本上；既不神化，也不轻视。",
+      "missions": [
+        "M06",
+        "M07"
+      ]
+    },
+    {
+      "id": "IV",
+      "title": "把策略送到现实",
+      "en": "Simulation-to-reality transfer",
+      "color": "#b54237",
+      "kicker": "跨过现实",
+      "summary": "系统辨识、标定、延迟、真机与安全：把“仿真里可以”推进到“现实里可信”。",
+      "missions": [
+        "M08",
+        "M09"
+      ]
+    },
+    {
+      "id": "V",
+      "title": "把一次成功变成竞争力",
+      "en": "Systems, robustness & proof",
+      "color": "#6d558c",
+      "kicker": "作品与求职",
+      "summary": "时序、鲁棒性、旗舰作品与口试：让一次成功变成可查、可讲、可复用的证据。",
+      "missions": [
+        "M10",
+        "M11",
+        "M12",
+        "M13"
+      ]
+    }
+  ],
+  "tracksFocus": {
+    "learning": [
+      "M04",
+      "M06",
+      "M07",
+      "M10",
+      "M12"
+    ],
+    "sim2real": [
+      "M02",
+      "M08",
+      "M09",
+      "M10",
+      "M11",
+      "M12"
+    ],
+    "control": [
+      "M02",
+      "M03",
+      "M08",
+      "M10",
+      "M11",
+      "M12"
+    ]
+  },
+  "tracksFocusLabels": {
+    "M02": "控制基础",
+    "M03": "策略训练",
+    "M04": "示范学习",
+    "M06": "VLA 适配",
+    "M07": "论文拆解",
+    "M08": "系统辨识",
+    "M09": "真机闭环",
+    "M10": "推理时序",
+    "M11": "压力测试",
+    "M12": "旗舰作品"
+  },
+  "missions": [
+    {
+      "id": "M01",
+      "act": "I",
+      "title": "把数学与代码变成机器人工具",
+      "hours": 36,
+      "prereq": "会任意一门编程语言；Python 不熟先补基础",
+      "problem": "机器人的状态不是一串抽象数字：相机看到的位置要变到机械臂基座坐标，关节速度要通过雅可比（Jacobian，描述关节速度到末端速度的线性映射）变成末端速度。只会调库，遇到坐标错、梯度错、数值不稳时就无从下手。",
+      "questions": [
+        "旋转、平移与坐标系变换分别在做什么？为什么旋转要用矩阵，而不是三个角度一拍脑袋？",
+        "梯度、协方差、特征值，在估计、学习和控制里各出现在哪？",
+        "怎样让一段实验从别人机器上也能复现？"
+      ],
+      "constraints": [
+        "先数学后框架，不先背公式",
+        "每个工具至少有一个测试或可复现实验",
+        "会查英文官方文档，能自己拆报错"
+      ],
+      "solutions": [
+        {
+          "name": "线性代数 + 微积分（数值检查）",
+          "how": "把向量和矩阵当作几何变换；用有限差分检查解析梯度，用小规模例子建立直觉。",
+          "limit": "不会自动给你直觉；必须画图、写代码、用性质测试校验。"
+        },
+        {
+          "name": "概率与统计",
+          "how": "用条件概率、分布、协方差描述不确定性；用多个随机种子与区间报告结果，避免单次幸运。",
+          "limit": "小样本下不能报伪精确；相关不等于因果。"
+        },
+        {
+          "name": "Python / Git / 实验记录",
+          "how": "虚拟环境、版本控制、固定随机种子、保存配置与日志，让别人能从干净环境重跑。",
+          "limit": "不是装一次就永远能用；依赖冲突要隔离环境。"
+        }
+      ],
+      "learnTags": [
+        "齐次变换",
+        "雅可比矩阵",
+        "数值梯度",
+        "协方差与条件概率",
+        "Git 与固定随机种子"
+      ],
+      "projectTitle": "工具包 + 一篇可复现实验日志",
+      "steps": [
+        "用 NumPy 写二维、三维坐标变换的乘法、求逆与点坐标转换；用“逆变换回到原点”“两次变换等于组合变换”等性质做测试。",
+        "写一个小型两层网络的反向传播，或用数值梯度检查一个函数的梯度；误差要随步长缩小而下降。",
+        "把代码、环境文件、随机种子、运行命令和一张结果图放进仓库；在一台干净环境重跑。"
+      ],
+      "repos": [
+        "mml-book",
+        "mit_manipulation",
+        "modernrobotics"
+      ],
+      "pass": [
+        {
+          "id": "m01a",
+          "text": "我能用 NumPy 写出坐标系变换并用测试证明它可逆，也能用有限差分验证一个小网络的梯度。",
+          "proof": "测试日志 + 一张手推的变换/雅可比示意；不依赖自动微分框架。"
+        },
+        {
+          "id": "m01b",
+          "text": "别人照我的 README 建环境，能用一条命令复现我的图或通过全部测试。",
+          "proof": "干净环境运行记录；写清依赖版本与随机种子。"
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "act": "I",
+      "title": "让一个物理系统稳定下来",
+      "hours": 32,
+      "prereq": "M01；会一点常微分方程更顺",
+      "problem": "“模型输出一个动作”只是开始。执行器有延迟和限幅，状态带噪声，系统本身可能不稳定；控制要回答的是：在不完美条件下，如何持续把误差压小。",
+      "questions": [
+        "能观、能控、稳定性分别是什么意思？为什么它们决定了“反馈能不能救”？",
+        "比例—积分—微分控制器（Proportional-Integral-Derivative controller, PID）的三项各自在修什么误差，何时会帮倒忙？",
+        "反馈、前馈、线性二次调节器（Linear Quadratic Regulator, LQR）与模型预测控制（Model Predictive Control, MPC）各适合什么约束？"
+      ],
+      "constraints": [
+        "连续时间直觉 + 离散控制周期",
+        "必须闭环实测，不能只看开环曲线",
+        "控制量、速度与状态边界写清楚"
+      ],
+      "solutions": [
+        {
+          "name": "PID",
+          "how": "用误差的比例、积分、微分项形成反馈，无需精确模型，易在硬件实现。",
+          "limit": "非线性、强耦合、时滞下难调；积分饱和和微分噪声会把系统搞坏。"
+        },
+        {
+          "name": "LQR",
+          "how": "对线性化系统最小化状态与控制量的二次代价，解代数黎卡提方程得到反馈增益；稳定性与代价权衡可解释。",
+          "limit": "依赖模型与二次代价假设；输入/状态硬约束要另加处理。"
+        },
+        {
+          "name": "MPC",
+          "how": "每一步在线优化有限时域内的控制序列，只执行第一步；能显式处理约束与预测。",
+          "limit": "在线求解、模型误差与实时算力是成本，时域和权重不是免费调参。"
+        }
+      ],
+      "learnTags": [
+        "状态空间模型",
+        "稳定性与能控/能观",
+        "PID 与抗积分饱和",
+        "离散 LQR",
+        "MPC 与滚动时域",
+        "卡尔曼滤波（Kalman filter）"
+      ],
+      "projectTitle": "二阶系统与倒立摆：PID / LQR 闭环对照",
+      "steps": [
+        "对一个二阶系统或线性化后的倒立摆，写出状态空间模型与代价矩阵。",
+        "实现带输出限幅、积分限幅的 PID，以及离散 LQR；在同一组初值上对比稳定时间、超调和控制能量。",
+        "注入测量噪声与控制延迟（例如 0 / 20 / 50 毫秒），记录增益与稳定性边界如何变化；画清楚信号流和离散周期。"
+      ],
+      "repos": [
+        "gymnasium",
+        "mujoco",
+        "mit_manipulation",
+        "underactuated"
+      ],
+      "pass": [
+        {
+          "id": "m02a",
+          "text": "给我一个二阶系统，我能写出状态空间模型，并让带限幅的 PID 和离散 LQR 都在闭环里跑起来，报告稳定时间、超调和控制能量。",
+          "proof": "同一组初值的对比图 + 控制量曲线；至少 20 组初值。"
+        },
+        {
+          "id": "m02b",
+          "text": "我能解释积分饱和和测量噪声为什么会把控制器搞坏，并用注入延迟或噪声的实验指出失效边界。",
+          "proof": "延迟 0 / 20 / 50 毫秒对照 + 简短的稳定性分析。"
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "act": "I",
+      "title": "从试错中学会连续控制",
+      "hours": 44,
+      "prereq": "M02；Python 与基础深度学习",
+      "problem": "当规则写不出来、奖励可以定义时，智能体要从交互数据里改进行为。连续控制里，样本效率、方差、探索和超参数敏感性会让“跑起来”与“学会”差很远。",
+      "questions": [
+        "马尔可夫决策过程（Markov Decision Process, MDP）里的状态、动作、转移、奖励、折扣各是什么？",
+        "在策略与离策略、基于价值与基于策略的方法，各自在交换什么？",
+        "近端策略优化（Proximal Policy Optimization, PPO）的裁剪目标在限制什么？软演员—评论家（Soft Actor-Critic, SAC）的熵项又买到了什么？",
+        "怎样判断回报提升不是某个随机种子碰巧？"
+      ],
+      "constraints": [
+        "同环境、同评估协议对比",
+        "至少 3 个训练种子",
+        "同时记录样本数、墙钟时间和计算成本"
+      ],
+      "solutions": [
+        {
+          "name": "PPO",
+          "how": "裁剪策略更新幅度，用优势函数降低方差；通用、稳定、适合并行采样。",
+          "limit": "在策略方法样本效率一般，对奖励尺度、学习率、批大小和实现细节敏感。"
+        },
+        {
+          "name": "SAC",
+          "how": "最大化回报加熵，离策略经验回放，双动作价值函数缓解过估计；连续控制常更省样本。",
+          "limit": "实现与调参细节多，回放数据分布和熵温度需要管理。"
+        },
+        {
+          "name": "经典控制基线（LQR / MPC）",
+          "how": "用模型直接求控制，样本少、可解释，能暴露“奖励设计是否真的必要”。",
+          "limit": "依赖模型与手工建模，难直接吃高维像素和开放语言指令。"
+        }
+      ],
+      "learnTags": [
+        "MDP",
+        "回报与折扣",
+        "优势函数",
+        "广义优势估计（Generalized Advantage Estimation, GAE）",
+        "PPO 裁剪目标",
+        "经验回放与熵正则"
+      ],
+      "projectTitle": "连续控制训练报告 + 单文件 PPO 阅读",
+      "steps": [
+        "用 Stable-Baselines3 在 Pendulum 或 MuJoCo 倒立摆上训练 PPO 或 SAC，至少 3 个种子；和随机策略、规则/控制基线对比。",
+        "只扫一个关键超参数（如学习率、折扣或更新轮数），画出它对回报和稳定性的影响，不只贴最好曲线。",
+        "对照 CleanRL 的单文件 PPO 实现，标出采样、优势估计、策略损失、价值损失、熵/探索与更新，写出每一段在做什么。"
+      ],
+      "repos": [
+        "gymnasium",
+        "sb3",
+        "cleanrl",
+        "mujoco_playground"
+      ],
+      "pass": [
+        {
+          "id": "m03a",
+          "text": "我能训练一个连续控制策略（PPO 或 SAC），和随机/规则基线比较，并用至少 3 个随机种子报告回报的均值与波动。",
+          "proof": "评测脚本 + 3 条曲线或最终均值与区间；同评估预算。"
+        },
+        {
+          "id": "m03b",
+          "text": "对着单文件实现，我能指出策略损失、价值损失、优势估计和熵/探索项，并用一次消融或坏例解释其中一项为什么重要。",
+          "proof": "带行内注释的阅读笔记 + 一页实验或解释；不是抄术语表。"
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "act": "II",
+      "title": "把示范变成策略",
+      "hours": 44,
+      "prereq": "M01–M02 完成；M03 完成更稳",
+      "problem": "很多真实任务很难写出奖励，但人能演示。示范学习的核心不是把“观察→动作”的回归误差压到最低，而是处理多模态动作、时序相关性和误差累积。",
+      "questions": [
+        "行为克隆（Behavior Cloning, BC）为什么会复合误差？",
+        "为什么同一状态可能有多个正确动作，而普通均方误差会平均出一个坏动作？",
+        "动作分块、时间集成、数据增强各在解决什么，代价是什么？"
+      ],
+      "constraints": [
+        "训练与验证按任务或场景切，不能把连续帧随机打乱",
+        "必须闭环评估，不接受只看训练损失",
+        "先用小数据快速迭代，再扩大规模"
+      ],
+      "solutions": [
+        {
+          "name": "行为克隆 / 循环策略",
+          "how": "监督学习“观察→动作”，循环网络可用历史帧补记忆；实现直接，是好基线。",
+          "limit": "策略自己的小误差会把它带到未见过状态；多模态动作用均方误差会被平均坏。"
+        },
+        {
+          "name": "动作分块 Transformer（Action Chunking with Transformers, ACT）",
+          "how": "一次预测未来一段动作块，并用时间集成融合重叠预测，缓解累积误差和示教不一致。",
+          "limit": "依赖数据质量与动作块长度、控制频率的匹配；块内反应变慢。"
+        },
+        {
+          "name": "扩散策略（Diffusion Policy）",
+          "how": "学习动作分布并通过去噪过程采样动作，能表达多模态行为。",
+          "limit": "多步采样更贵，调度与闭环延迟要算账；离线损失不等于任务成功。"
+        }
+      ],
+      "learnTags": [
+        "行为克隆",
+        "分布偏移与复合误差",
+        "交互式示范纠错（Dataset Aggregation, DAgger）",
+        "ACT（动作分块）",
+        "Diffusion Policy（扩散策略）"
+      ],
+      "projectTitle": "在固定任务上训练一个示范策略并做单因素消融",
+      "steps": [
+        "在 ManiSkill、robomimic 或 LIBERO 选一个固定任务（例如 PickCube / Lift / 一个 LIBERO 任务），用公开示范训练 ACT 或 Diffusion Policy。",
+        "固定 20 个初始状态或种子，记录成功率、耗时与失败类型，保留失败视频。",
+        "只改一个因素（数据量、视角、动作块长度或动作归一化），与同预算基线比较，说明你观察到的机制。"
+      ],
+      "repos": [
+        "mani_skill",
+        "robomimic",
+        "diffusion_policy",
+        "act",
+        "lerobot"
+      ],
+      "pass": [
+        {
+          "id": "m04a",
+          "text": "我能用一批示范训练 ACT 或 Diffusion Policy，在至少 20 个固定初始状态上闭环评估，并报告成功率与失败类型。",
+          "proof": "评估日志 + 至少 3 段失败视频或失败分类表；固定初始状态清单可重放。"
+        },
+        {
+          "id": "m04b",
+          "text": "我改过且只改了一个关键因素（数据量、视角、动作块长度或归一化），用同预算基线说明它为什么让指标变化。",
+          "proof": "消融表 + 机制解释；区分相关性与因果。"
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "act": "II",
+      "title": "把评测当成产品",
+      "hours": 28,
+      "prereq": "M04；知道均值和方差",
+      "problem": "机器人论文与演示视频最常见的假象是：换个初始位置、换个光照，或者只多试几次，成功率就完全不同。没有固定协议，“提升了 10 个点”无法解释。",
+      "questions": [
+        "成功如何定义？谁判定？部分完成怎么计分？",
+        "只做 20 次试验，成功率的误差条应该怎么画、怎么讲？",
+        "哪些失败来自策略，哪些来自环境、控制或评测脚本的 bug？"
+      ],
+      "constraints": [
+        "先冻结协议再调参",
+        "每个条件用相同初始状态或配对随机化",
+        "报告分母、训练种子、失败分类与不确定性"
+      ],
+      "solutions": [
+        {
+          "name": "固定初始状态的闭环评测",
+          "how": "保存环境状态或种子清单逐项回放，评测可比较、可重跑。",
+          "limit": "只覆盖清单内的条件，可能低估分布外失败。"
+        },
+        {
+          "name": "分层分布外压力集",
+          "how": "按位置、光照、遮挡、语言改写、时延等条件切片，配对基线与新方法。",
+          "limit": "切片一多，样本量与多重比较问题就会出现，不能挑最大差值讲故事。"
+        },
+        {
+          "name": "比例区间 + 多种子",
+          "how": "用二项比例的 95% 置信区间（如威尔逊区间）表达有限样本的不确定性；多种子区分训练波动与评测抽样。",
+          "limit": "区间不修正你的协议偏差；预算不足时只能诚实标注，而不是硬做显著性。"
+        }
+      ],
+      "learnTags": [
+        "固定评测协议",
+        "分布外（Out-of-Distribution, OOD）条件",
+        "二项比例的置信区间",
+        "多种子方差",
+        "失败分类法"
+      ],
+      "projectTitle": "为 M04 的策略写可重跑的评测器",
+      "steps": [
+        "实现 `eval.py`：读取固定种子/初始状态清单，每条件至少 20 次（如果预算不允许，写清 n 与限制）。",
+        "记录成功率、耗时、失败类型和原始日志；画出 95% 置信区间，别只写一个光秃秃的百分比。",
+        "再加至少两个预先定义的压力条件（例如物体平移、换光照）；让同伴照 README 重跑核对。"
+      ],
+      "repos": [
+        "lerobot",
+        "libero",
+        "mani_skill"
+      ],
+      "pass": [
+        {
+          "id": "m05a",
+          "text": "我的评测固定了初始状态或随机种子，报告每个条件的样本数、成功率及 95% 区间，别人重跑能得到一致结论。",
+          "proof": "eval.py + 配置/种子清单 + 重跑日志。"
+        },
+        {
+          "id": "m05b",
+          "text": "我能从失败视频中给出最常见的失败模式及证据，并说明它更可能来自数据、策略、控制还是评测。",
+          "proof": "失败分类表 + 带时间戳的代表性视频；提出一个可证伪的下一步。"
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "act": "III",
+      "title": "适配一个视觉—语言—动作模型",
+      "hours": 40,
+      "prereq": "M04–M05；用过 PyTorch 与图形处理器（Graphics Processing Unit, GPU）环境",
+      "problem": "基础模型把网页规模先验带进策略，给了语言条件和跨任务迁移的可能；但它不是免训练魔法：动作空间、相机、控制频率、本体形态一变，接口和归一化就要重接。",
+      "questions": [
+        "视觉—语言—动作模型（Vision-Language-Action model, VLA）的输入与输出张量各是什么形状？动作头怎么接到骨干？",
+        "零样本、微调、同任务专用策略各自证明了什么？值得多花的算力和延迟吗？",
+        "推理频率追不上控制频率时，闭环里会发生哪种失败？"
+      ],
+      "constraints": [
+        "先在公开小基准或官方支持的本体上复现",
+        "必须和同任务、同预算的 ACT / Diffusion Policy 基线比较",
+        "显存不够就换小模型或缩短序列；不要编造没跑过的结果"
+      ],
+      "solutions": [
+        {
+          "name": "专用策略（ACT / Diffusion Policy）",
+          "how": "从示范直接学动作，模型小、数据少、闭环快，是必须存在的强基线。",
+          "limit": "换任务、换语言、换对象时泛化弱；不能自动带网页常识。"
+        },
+        {
+          "name": "OpenVLA 类离散动作词表",
+          "how": "用视觉语言骨干加动作词元（token）微调；开源可改，能借语义先验。",
+          "limit": "模型与显存门槛高，推理偏慢；动作分箱、归一化和词表设计很敏感。"
+        },
+        {
+          "name": "SmolVLA / π0 系",
+          "how": "更轻量或采用流匹配动作头与动作块，偏向实时多任务；有可用的开源训练/评测工作流。",
+          "limit": "配方、数据分布和硬件门槛仍在；官方说明也强调不保证适配每台机器人。"
+        }
+      ],
+      "learnTags": [
+        "动作头（action head）",
+        "动作分词（action tokenization）",
+        "流匹配（flow matching）",
+        "动作块（action chunking）",
+        "低秩适配（LoRA）",
+        "跨本体数据"
+      ],
+      "projectTitle": "选一个能跑的开源 VLA：适配、对比、计时",
+      "steps": [
+        "推荐先用 LeRobot 跑 SmolVLA 的小任务或 LIBERO 微调/评测；显存 27 GB（吉字节）以上再考虑 OpenVLA 的低秩适配（Low-Rank Adaptation, LoRA），Linux 且 24 GB 级显存可看 openpi 的 LIBERO 示例。三选一，不要都刷。",
+        "在同一个 LIBERO 测试套件或你固定的小任务上，与 M04 的 ACT / Diffusion Policy 基线用同一初始状态与预算比较。",
+        "记录模型版本、参数量、显存、动作块长度、策略推理频率、端到端延迟、闭环成功率；至少保留一个失败例子。"
+      ],
+      "repos": [
+        "lerobot",
+        "openvla",
+        "openpi",
+        "libero"
+      ],
+      "pass": [
+        {
+          "id": "m06a",
+          "text": "我在一个小任务上跑通了 SmolVLA、OpenVLA 或 π0 系中至少一个的微调/适配，并让同任务、同预算的 ACT 或 Diffusion Policy 基线同台评测。",
+          "proof": "配置 + 权重或种子 + 对比表；写清模型版本与有没有微调。"
+        },
+        {
+          "id": "m06b",
+          "text": "我能报告显存、动作块长度、策略推理频率和端到端延迟，并解释为什么离线动作误差更低不一定闭环成功率更高。",
+          "proof": "计时脚本或日志 + 一张延迟预算图；至少一个失败案例。"
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "act": "III",
+      "title": "真正读懂一篇 VLA 论文",
+      "hours": 20,
+      "prereq": "M06；读过 RT-2、OpenVLA 或 Gemini Robotics 的原始论文更顺",
+      "problem": "VLA 论文常同时换骨干、数据、动作表示、动作块、训练配方与评测环境。把总分提升归因给某一个模块，需要读懂对照实验，而不是只看摘要里的新名词。",
+      "questions": [
+        "相对谁提升？在哪个分布或基准上测，哪些条件没测？",
+        "动作是词、连续数还是动作分布？一次预测多长？",
+        "预训练数据贡献什么，微调数据贡献什么，哪些只是作者推断？"
+      ],
+      "constraints": [
+        "把论文主张、证据、边界分开写",
+        "画出数据流与张量形状",
+        "用 M05 的评测眼光读每一个数字"
+      ],
+      "solutions": [
+        {
+          "name": "系统图读法",
+          "how": "把传感器→预处理→骨干→动作头→动作块→控制器画成数据流，定位接口与瓶颈。",
+          "limit": "架构图常省略延迟、重采样和失败恢复，不能当完整实现。"
+        },
+        {
+          "name": "对照表读法",
+          "how": "列清“相对谁、控制了什么、测了什么分布”，判断提升能否归因。",
+          "limit": "控制变量不完整时只能弱推断，别把作者解释当机制证明。"
+        },
+        {
+          "name": "复现清单读法",
+          "how": "核数据、代码、算力、评测协议、消融、失败案例；判断哪些结论能迁移到你的任务。",
+          "limit": "没开源不等于结果假；开源也不等于你的算力与环境能复现。"
+        }
+      ],
+      "learnTags": [
+        "动作表示",
+        "动作分块",
+        "预训练与后训练",
+        "消融实验",
+        "分布外泛化",
+        "可复现性"
+      ],
+      "projectTitle": "三篇 VLA 结构卡 + 一次十分钟讲述",
+      "steps": [
+        "从 RT-2、OpenVLA、π0 / π0.5 或 Gemini Robotics 的原始论文 / 技术报告里选三篇；每篇写自己的结构卡，而不是抄摘要。",
+        "每篇写一页结构卡：问题与约束、方法机制、数据、评测分布、关键消融、不能证明什么、一个可检验的失败预测。",
+        "对同伴或录屏讲 10 分钟，要求对方追问“相对谁、怎么测、哪里可能过拟合”；把答不上的补进笔记。"
+      ],
+      "repos": [
+        "openvla",
+        "openpi",
+        "open_x",
+        "lerobot"
+      ],
+      "pass": [
+        {
+          "id": "m07a",
+          "text": "我能画出 VLA 从像素和语言到动作的完整计算与数据流，并解释动作分词、连续回归、扩散/流匹配、动作块各自解决什么、代价是什么。",
+          "proof": "一张手绘图 + 口述；能对上你跑过的模型张量与日志。"
+        },
+        {
+          "id": "m07b",
+          "text": "给一篇新 VLA 论文，我能在 30 分钟内写出“相对谁、怎么测、消融支持什么、什么没被证明、我下一步怎么验”。",
+          "proof": "一页结构化评论；明确区分论文主张与自己的推断。"
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "act": "IV",
+      "title": "跨过仿真与现实的差距",
+      "hours": 44,
+      "prereq": "M03、M05 完成；M04 或 M06 至少一类策略",
+      "problem": "仿真里成功的策略到了真机可能抓空、抖动、慢半拍。差距不是单一的“随机化不够”：质量、摩擦、柔顺、电机延迟、相机曝光、标定误差、控制频率和场景分布，都会让同一个动作产生不同后果。",
+      "questions": [
+        "哪部分是动力学差、观测差、执行器差、标定差或任务分布差？",
+        "如何测量这些差距，而不是猜？",
+        "系统辨识、域随机化、在线自适应分别适合哪种差距？"
+      ],
+      "constraints": [
+        "先在“隐藏参数”的仿真到仿真任务里验证方法",
+        "真机不拿高能动作试错：限速限力、清空工作区、急停可达",
+        "报告迁移差距与失败，不只报告真机最好的一次"
+      ],
+      "solutions": [
+        {
+          "name": "系统辨识（system identification）",
+          "how": "用输入输出轨迹拟合质量、摩擦、阻尼、延迟等参数；也可学残差或执行器动力学，让仿真更接近目标实机。",
+          "limit": "存在可辨识性与非建模动态；实机数据收集有成本，参数不是永恒不变。"
+        },
+        {
+          "name": "域随机化（domain randomization）与自适应",
+          "how": "训练时随机化视觉/物理参数扩大覆盖，或拿目标域少量数据做自适应；提升对应分布内的鲁棒性。",
+          "limit": "范围过大让策略保守、峰值性能下降；目标若超出训练覆盖，仍会失败。"
+        },
+        {
+          "name": "工程校准与控制兜底",
+          "how": "相机内外参与手眼标定、时钟对齐、滤波、延迟补偿、低层安全控制，先消灭不该由学习承担的误差。",
+          "limit": "不能弥补策略表达能力和任务理解不足；标定也会漂移。"
+        }
+      ],
+      "learnTags": [
+        "系统辨识",
+        "域随机化",
+        "执行器动力学与延迟",
+        "手眼标定",
+        "现实到仿真（real-to-sim）评测"
+      ],
+      "projectTitle": "隐藏世界：在仿真里先做一次诚实的迁移",
+      "steps": [
+        "建一个“真实环境”仿真：质量、摩擦或控制延迟与训练默认值不同，但先不告诉训练器。",
+        "从带噪日志估计参数，比较默认训练、域随机化、辨识后重训三种设置的迁移差距；至少 3 个训练种子。",
+        "再去读 MuJoCo Playground 的 SO-101 系统辨识与部署任务，对照你的简化实验；有真机时进入 M09，没有就不伪造。"
+      ],
+      "repos": [
+        "mujoco_playground",
+        "simplerenv",
+        "mani_skill",
+        "mujoco"
+      ],
+      "pass": [
+        {
+          "id": "m08a",
+          "text": "我能列出至少 5 类仿真到现实差距（动力学、执行器/延迟、传感/标定、控制频率、任务/视觉分布），并为每类给出一个测量或缓解办法。",
+          "proof": "一页差距清单；不能只写“域随机化”。"
+        },
+        {
+          "id": "m08b",
+          "text": "在隐藏质量、摩擦或延迟的受控仿真里，我用日志做了系统辨识，并报告默认训练、域随机化、辨识后重训三者的迁移差距（至少 3 个种子）。",
+          "proof": "代码与评估表；说明辨识参数、辨识误差、迁移集怎么构造。"
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "act": "IV",
+      "title": "真正上一次真机",
+      "hours": 40,
+      "prereq": "M08；有硬件或可用实验室平台；没有硬件先保留为待完成",
+      "problem": "真机不是“仿真加个噪声”。线缆、相机、标定、重置、通信、热漂移和人都进入闭环。真实硬件经验无法只靠看视频替代；但安全、低成本和可复现是前提。",
+      "questions": [
+        "采一条示范，从相机帧到关节指令经过哪些时钟与坐标系？",
+        "真机重置与初始状态分布怎样定义，谁来判定成功？",
+        "什么条件下必须停机或人工接管？"
+      ],
+      "constraints": [
+        "首次上真机：低速、限力/限位、急停可达、清空工作区、避免夹手",
+        "先稳再快，先少关节/简单任务再复杂任务",
+        "没有硬件就如实写“未做真机”，绝不拿仿真冒充"
+      ],
+      "solutions": [
+        {
+          "name": "低成本桌面臂 + 开源栈",
+          "how": "例如 SO-101（低成本开源桌面机械臂）配合 LeRobot 或 MuJoCo Playground，从遥操作、示范采集做到部署，流程完整、社区资料多。",
+          "limit": "精度、刚度和负载有限，不能外推到高精度工业场景；装调与安全仍要人负责。"
+        },
+        {
+          "name": "实验室研究平台",
+          "how": "借用已有的研究级机械臂做课程或实习项目，性能与生态更接近研究/工业。",
+          "limit": "门槛与排队成本高；先用仿真和离线实验证明基础能力，别把时间全花在等设备。"
+        },
+        {
+          "name": "影子模式与离线回放",
+          "how": "先不让策略控真机，只记录真实观测做离线推断、标定与时延分析。",
+          "limit": "低风险拿到真实分布证据，但没有闭环控制，不能证明物理执行成功。"
+        }
+      ],
+      "learnTags": [
+        "遥操作与示范采集",
+        "时钟同步",
+        "手眼标定",
+        "安全限幅与急停",
+        "真机重置协议"
+      ],
+      "projectTitle": "SO-101：从示范或仿真训练到真机闭环",
+      "steps": [
+        "有一台 SO-101：按 MuJoCo Playground 的 SO101PickCubeVision 流程（或 LeRobot 的 ACT 简单任务）跑通训练、部署与重置；先低速、空载、清场。",
+        "完成至少 20 次预先定义的试验，记录真机成功数、失败视频、重置方式与人工干预次数；同条件对照仿真。",
+        "硬件未就绪：先跑通同一套仿真任务，再完成安全清单与相机/时延校准；把真机证据留白，而不是跳过。"
+      ],
+      "repos": [
+        "mujoco_playground",
+        "lerobot",
+        "mani_skill"
+      ],
+      "pass": [
+        {
+          "id": "m09a",
+          "text": "我在真实硬件上（例如 SO-101）完成过一次从示范采集或仿真训练到部署的闭环，并如实报告真机成功数、失败视频和与仿真的差距。",
+          "proof": "真机原始日志/视频 + 任务设置 + 成功数/分母；无硬件时此项保持未完成。"
+        },
+        {
+          "id": "m09b",
+          "text": "上真机前，我写得出并实际演示安全闸：限速/限力/工作空间限制、急停、异常停机和可复现的重置流程。",
+          "proof": "安全检查表 + 现场演示或视频；至少触发一次保护性停机并确认有效。"
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "act": "V",
+      "title": "让感知—决策—执行满足时序预算",
+      "hours": 28,
+      "prereq": "M06 或 M09 的闭环；会写计时探针",
+      "problem": "闭环策略失败有时不是“动作不对”，而是“动作到得太晚”。相机曝光、预处理、模型推理、动作分块、通信和低层伺服都在争同一个时间预算；提升模型精度可能把系统推过截止时间。",
+      "questions": [
+        "端到端控制周期由哪些环节组成？",
+        "动作块多长、多频繁重规划，与反应速度、平滑性怎么权衡？",
+        "什么放机器人端、什么放服务器，失败时怎么降级？"
+      ],
+      "constraints": [
+        "报告实测的中位延迟与第 95 百分位延迟（下文写 p50 / p95），不只用平均值",
+        "同任务、同初始状态测“成功率—延迟”曲线",
+        "推理解耦时写明异步协议与时间戳"
+      ],
+      "solutions": [
+        {
+          "name": "分层与异步控制",
+          "how": "慢策略出子目标或动作块，快控制器做稳定与跟踪；各用合适频率，便于安全兜底。",
+          "limit": "接口、时戳与延迟补偿复杂，误差会跨层传播，回退策略本身要验证。"
+        },
+        {
+          "name": "动作块与时间集成",
+          "how": "一次预测多步，重叠窗口融合，摊薄推理成本、提高平滑性。",
+          "limit": "反应变慢；块长与控制频率不匹配会超调或振荡。"
+        },
+        {
+          "name": "推理加速",
+          "how": "更小模型、缓存、算子融合、量化、更低分辨率或早退出，降低延迟与成本。",
+          "limit": "可能掉精度或改变分布；必须重新闭环评测，不能只看离线加速比。"
+        }
+      ],
+      "learnTags": [
+        "端到端延迟预算",
+        "p50 / p95 尾延迟",
+        "动作块与时间集成",
+        "异步执行",
+        "量化与边缘部署"
+      ],
+      "projectTitle": "给闭环加计时探针，并做一个系统改动",
+      "steps": [
+        "在 M06 或 M09 的闭环加入单调时钟计时点：采集/预处理、模型推理、通信、动作块执行、低层伺服，记录每步 p50 与 p95。",
+        "画时序图与延迟预算图，指出最慢一环，并解释它与控制周期的关系。",
+        "实现一个系统改动（缓存特征、改动作块长度、降分辨率、量化或异步执行），测量吞吐、p50/p95 延迟和闭环成功率是否回退。"
+      ],
+      "repos": [
+        "lerobot",
+        "mujoco_playground",
+        "openpi"
+      ],
+      "pass": [
+        {
+          "id": "m10a",
+          "text": "我能画出感知→策略推理→动作块→底层控制→状态的时序图，写上每一步的实测毫秒数和频率，指出最慢的一环。",
+          "proof": "计时脚本或日志 + 时序图；标出平均与 p95。"
+        },
+        {
+          "id": "m10b",
+          "text": "我做过一个系统级改动，证明端到端延迟或吞吐提升，同时报告闭环成功率是否回退。",
+          "proof": "前后对比表 + 同协议评测；不要只报离线推理加速。"
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "act": "V",
+      "title": "红队自己的策略",
+      "hours": 26,
+      "prereq": "M05、M10；有一个可运行的策略",
+      "problem": "实验室里的一次成功不是可靠性。位置、光照、遮挡、语言改写、相机标定漂移、执行器延迟和长期运行都会把策略推出训练分布；有些错误只是失败，有些会造成物理风险。",
+      "questions": [
+        "哪些分布变化是真实任务会遇到的，哪些是无意义的压力？",
+        "失败发生后系统是卡死、乱动，还是安全停下？",
+        "什么条件下应该拒绝执行、弃权或交人接管？"
+      ],
+      "constraints": [
+        "压力集预先定义，不能看到结果后再挑",
+        "每类条件有配对基线与失败类型",
+        "安全测试从低能量、空载开始"
+      ],
+      "solutions": [
+        {
+          "name": "切片化压力测试",
+          "how": "按位置、光照、遮挡、语言、标定、延迟等条件建测试矩阵，揭示能力边界与高风险切片。",
+          "limit": "组合爆炸、样本少、可能对测试集过拟合；开放性风险覆盖不全。"
+        },
+        {
+          "name": "数据增强 / 随机化 / 鲁棒训练",
+          "how": "在训练或微调中覆盖目标扰动，提升对应分布内的鲁棒性。",
+          "limit": "不保证开放世界泛化，可能牺牲峰值性能，也覆盖不了未知的新型失败。"
+        },
+        {
+          "name": "运行时监测与防护",
+          "how": "不确定性或异常检测、动作限幅、约束过滤、回退控制器、人工接管，让错误不必变成事故。",
+          "limit": "监测会误报漏报；回退策略与接管流程本身也要测试。"
+        }
+      ],
+      "learnTags": [
+        "分布外泛化",
+        "失败分类法",
+        "弃权（abstention）与人工接管",
+        "约束与运行时监控",
+        "可接受风险"
+      ],
+      "projectTitle": "一个压力测试矩阵 + 一页风险表",
+      "steps": [
+        "至少选 4 类分布变化：物体位置/外观、光照或遮挡、语言改写、延迟或标定漂移。每类先定义基线和通过/失败判据。",
+        "每类做至少 20 次或写清预算限制；记录成功、失败类型、耗时，保留代表性视频。",
+        "借鉴 EnvTrap 的环境扰动与镜子测试的镜面失败分析，但重新做实验；写一页风险表：失败模式、严重度、探测信号、缓解或接管动作。"
+      ],
+      "repos": [
+        "lerobot",
+        "simplerenv",
+        "mani_skill"
+      ],
+      "pass": [
+        {
+          "id": "m11a",
+          "text": "我能为策略运行一套预先定义的压力测试，覆盖至少 4 类分布变化，每类有配对基线和成功/失败结果。",
+          "proof": "压力测试配置 + 结果表 + 代表性失败视频。"
+        },
+        {
+          "id": "m11b",
+          "text": "我能用一页风险表说明哪些失败可能导致损坏或伤人，当前系统在哪些条件下必须拒绝执行或交人接管。",
+          "proof": "风险表 + 至少一次保护/接管路径的测试记录。"
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "act": "V",
+      "title": "做出一个能讲、能查、能复现的旗舰作品",
+      "hours": 80,
+      "prereq": "至少完成 M04–M09 中一个策略闭环，以及 M05 / M10 / M11",
+      "problem": "招聘方不需要你再列十门公开课，而需要相信你能把一个模糊问题变成可验证的系统。作品的说服力来自：问题选得准、基线公平、归因清楚、失败讲得明白、别人能重跑。",
+      "questions": [
+        "你的核心主张是什么，证据链是什么？",
+        "把所有资源翻倍谁都会变好；你的增量信息是什么？",
+        "哪三个失败案例最能界定方法边界？"
+      ],
+      "constraints": [
+        "一个主线问题，不要拼盘",
+        "数据、算力、评测预算可核对",
+        "至少 3 个种子或足够重复；保留原始日志",
+        "代码许可、第三方资产来源与安全边界写清"
+      ],
+      "solutions": [
+        {
+          "name": "应用型：把策略做成可靠闭环",
+          "how": "例如 SO-101 从仿真训练到真机迁移，贡献可以是系统辨识、域随机化、评测协议或失败恢复。",
+          "limit": "容易变成“把官方演示跑了一遍”；必须有自己的问题、对照或诊断。"
+        },
+        {
+          "name": "研究型：复现 + 一个诚实的诊断/小改动",
+          "how": "在固定 LIBERO 测试套件复现一个开源 VLA 与 ACT / Diffusion Policy 基线，做一项公平消融或鲁棒性诊断。",
+          "limit": "算力与复现门槛高，变量一多容易归因不清；负结果也要能站住。"
+        },
+        {
+          "name": "系统型：评测 / 仿真 / 数据工具",
+          "how": "做出可重跑的闭环评测器，支持固定初始状态、压力切片、延迟预算和失败分类。",
+          "limit": "必须真的帮助发现一个策略差异，不能只是好看的仪表盘。"
+        }
+      ],
+      "learnTags": [
+        "基线（baseline）",
+        "消融（ablation）",
+        "可复现性",
+        "模型卡（model card）",
+        "失败分析"
+      ],
+      "projectTitle": "二选一旗舰题：可靠迁移，或公平的 VLA 复现",
+      "steps": [
+        "选项 A（更偏 Sim2Real）：在 MuJoCo Playground 的 SO-101 任务上完成训练→系统辨识/随机化→真机或仿真到仿真迁移→压力测试→延迟优化。",
+        "选项 B（更偏学习/VLA）：在固定 LIBERO 测试套件上复现一个开源 VLA 与 ACT / Diffusion Policy 基线，做一项公平消融并分析失败。",
+        "产出：公开仓库、README、实验报告、3 分钟演示、10 分钟讲稿；至少 3 个种子；失败案例与一键复现命令放在显眼处。"
+      ],
+      "repos": [
+        "mujoco_playground",
+        "lerobot",
+        "libero",
+        "openpi",
+        "openvla"
+      ],
+      "pass": [
+        {
+          "id": "m12a",
+          "text": "我有一个旗舰仓库，包含问题、基线、方法、至少 3 个种子、消融、失败案例、演示和一键复现说明；陌生人 15 分钟内能看懂我改了什么。",
+          "proof": "仓库链接 + 一份新环境重跑记录；消融表与失败视频放 README 显眼处。"
+        },
+        {
+          "id": "m12b",
+          "text": "我能在 10 分钟白板讲里说清问题—约束—备选方案—我的改动—证据—边界，并诚实说出一个失败实验学到的下一步。",
+          "proof": "录屏或讲稿 + 至少 1 次同行追问记录。"
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "act": "V",
+      "title": "把能力卖出去：求职与口试",
+      "hours": 24,
+      "prereq": "M12；有一个讲得透的项目",
+      "problem": "“做过”不等于“能拿到面试”或“能过面试”。你需要按岗位重组证据，让简历每一行都能被追问到代码和数字，并能在白板、调试 和项目深挖三种场景下稳定输出。",
+      "questions": [
+        "目标岗位最看重哪三个信号？我的项目如何映射到它们？",
+        "每个数字的分母、预算、种子和限制是什么？",
+        "如果面试官质疑我的基线或指标，我拿什么回应？"
+      ],
+      "constraints": [
+        "不造假、不夸大角色、指标或影响",
+        "一份简历对应一个岗位族，不一份通投",
+        "口头主张必须能指向 可核验产物"
+      ],
+      "solutions": [
+        {
+          "name": "证据矩阵",
+          "how": "把“岗位要求 × 我的能力 × 可核验证据 × 能扛到多深的追问”列成表，找出缺口再补。",
+          "limit": "矩阵不能替代真实能力；没有 可核验产物 的格子要诚实留空。"
+        },
+        {
+          "name": "四段项目叙事",
+          "how": "问题与约束 → 我的行动与取舍 → 结果与证据 → 失败与反思；每段都带数字与边界。",
+          "limit": "没有真实数字会显得空泛；不要把团队成果写成个人独立完成。"
+        },
+        {
+          "name": "四类模拟面试",
+          "how": "基础白板推导、代码 调试、项目深挖、失败复盘轮换练；每次记录卡点并补成学习任务。",
+          "limit": "背答案经不起追问；必须能在新例子和坏代码上迁移。"
+        }
+      ],
+      "learnTags": [
+        "证据矩阵",
+        "项目深挖",
+        "白板推导",
+        "代码调试",
+        "失败复盘"
+      ],
+      "projectTitle": "一份定向申请包 + 两次模拟面试",
+      "steps": [
+        "做一页简历、3 分钟项目视频、6–8 条能对应证据的简历要点；为两个目标岗位各写一页项目说明（问题、贡献、数字、边界）。",
+        "找同伴或录屏做两次模拟面试：一次项目深挖，一次基础 + 白板 + 坏代码调试；记录所有卡住的问题。",
+        "用页面口试区至少 20 题“能讲清”为目标，补掉卡点；优先投 3 个真实岗位并保存岗位描述，对照缺口，而不是海投同一份。"
+      ],
+      "repos": [],
+      "pass": [
+        {
+          "id": "m13a",
+          "text": "我有一页简历、三分钟项目视频、两份岗位定向项目说明和一页能力矩阵；每条主张都能指向 commit、日志、图表或演示。",
+          "proof": "简历与项目链接 + 可复现 可核验产物；让同伴专门找茬。"
+        },
+        {
+          "id": "m13b",
+          "text": "我在模拟面试里能现场手推一个核心公式、调试一段坏代码，并稳定回答至少 20 道跨阶段口试题。",
+          "proof": "口试区至少 20 题标为“能讲清” + 一次真实模拟面试记录或复盘。"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "mujoco",
+      "name": "MuJoCo",
+      "kind": "物理仿真",
+      "role": "主线 · 先学",
+      "cats": [
+        "sim",
+        "rl"
+      ],
+      "url": "https://github.com/google-deepmind/mujoco",
+      "why": "接触丰富的机器人动力学仿真底座；用来理解状态、控制周期、接触和执行器，而不是先调大模型。",
+      "first": "用 Python 加载一个带关节的模型，循环 step 并保存状态与控制曲线。",
+      "gates": [
+        "CPU 可起步",
+        "物理基础"
+      ]
+    },
+    {
+      "id": "gymnasium",
+      "name": "Gymnasium",
+      "kind": "环境接口",
+      "role": "主线 · 先学",
+      "cats": [
+        "sim",
+        "rl"
+      ],
+      "url": "https://github.com/Farama-Foundation/Gymnasium",
+      "why": "统一的 reset / step 接口，Classic Control、MuJoCo 等环境都在这里；先把观测、动作、终止和截断弄明白。",
+      "first": "写一个 20 行随机策略循环，记录 terminated、truncated、info，并画一条回报曲线。",
+      "gates": [
+        "CPU 可起步"
+      ]
+    },
+    {
+      "id": "sb3",
+      "name": "Stable-Baselines3",
+      "kind": "强化学习",
+      "role": "主线 · 先学",
+      "cats": [
+        "rl"
+      ],
+      "url": "https://github.com/DLR-RM/stable-baselines3",
+      "why": "成熟的 PPO/SAC 等实现，先把训练、评测、随机种子和日志做对，再自己造轮子。",
+      "first": "在 Pendulum 上跑 PPO，至少 3 个种子并画出学习曲线。",
+      "gates": [
+        "CPU 可起步"
+      ]
+    },
+    {
+      "id": "cleanrl",
+      "name": "CleanRL",
+      "kind": "强化学习",
+      "role": "读源码",
+      "cats": [
+        "rl"
+      ],
+      "url": "https://github.com/vwxyzjn/cleanrl",
+      "why": "单文件 PPO/SAC 实现，适合逐行看损失、优势估计、回放与更新；不要只 import 完就走。",
+      "first": "读 ppo.py，画出每个 batch 的数据流与损失项；改一处并解释结果。注意 README 当前的 Python 版本约束，环境冲突时用独立环境。",
+      "gates": [
+        "CPU 可起步",
+        "Python 版本约束"
+      ]
+    },
+    {
+      "id": "mujoco_playground",
+      "name": "MuJoCo Playground",
+      "kind": "仿真到现实",
+      "role": "主线 · 真机冲刺",
+      "cats": [
+        "sim",
+        "rl",
+        "real"
+      ],
+      "url": "https://github.com/google-deepmind/mujoco_playground",
+      "why": "截至快照日，README 已提供 SO-101 PickCube 的训练、系统辨识、遥操作与真机部署工作流；是把 M08–M09 连起来的首选入口。",
+      "first": "从 CPU 的 SO101PickCube 起步，再读 sysid/so101 与 pick_cube/so101/deploy 目录。",
+      "gates": [
+        "CPU 可起步",
+        "GPU 推荐",
+        "SO-101 可选"
+      ]
+    },
+    {
+      "id": "mani_skill",
+      "name": "ManiSkill 3",
+      "kind": "操作技能框架",
+      "role": "主线 · 操作",
+      "cats": [
+        "sim",
+        "imitation",
+        "rl"
+      ],
+      "url": "https://github.com/mani-skill/ManiSkill",
+      "why": "GPU 并行仿真与渲染，操作任务、示范数据和强化学习 / 模仿学习 / VLA 基线丰富，适合 M04–M05。",
+      "first": "跑 quickstart 里的一个抓取或推动任务并记录版本；官方 README 注明目前最佳支持 Linux + NVIDIA GPU，Windows 上 GPU 并行仿真受限（可做 CPU 仿真与渲染）。",
+      "gates": [
+        "Linux + NVIDIA GPU 最佳",
+        "Windows GPU 并行受限"
+      ]
+    },
+    {
+      "id": "libero",
+      "name": "LIBERO",
+      "kind": "语言条件操作基准",
+      "role": "主线 · 评测",
+      "cats": [
+        "eval",
+        "imitation",
+        "vla"
+      ],
+      "url": "https://github.com/Lifelong-Robot-Learning/LIBERO",
+      "why": "130 个任务、四类测试套件，用受控分布偏移研究空间、物体、目标与长期知识迁移；适合做公平的 VLA 对比。",
+      "first": "优先通过 LeRobot 的 LIBERO 评测入口跑一个预训练策略；原仓库环境较旧，放独立容器，别污染主环境。",
+      "gates": [
+        "GPU 推荐",
+        "先隔离旧依赖"
+      ]
+    },
+    {
+      "id": "lerobot",
+      "name": "LeRobot",
+      "kind": "数据、策略与真机工具链",
+      "role": "主线 · 数据/部署",
+      "cats": [
+        "imitation",
+        "vla",
+        "real",
+        "eval"
+      ],
+      "url": "https://github.com/huggingface/lerobot",
+      "why": "统一机器人接口、数据集格式和训练/评测入口；README 当前列出 ACT、Diffusion、SmolVLA、π0 系等策略与 LIBERO 仿真评测。",
+      "first": "加载一个公开数据集或跑一次 LIBERO 评测，再用自己的小数据走一遍记录与训练。",
+      "gates": [
+        "CPU 可起步",
+        "训练需 GPU",
+        "真机可选"
+      ]
+    },
+    {
+      "id": "robomimic",
+      "name": "robomimic",
+      "kind": "示范学习框架",
+      "role": "备选 · 示范学习",
+      "cats": [
+        "imitation",
+        "eval"
+      ],
+      "url": "https://github.com/ARISE-Initiative/robomimic",
+      "why": "面向示范数据集的学习框架，提供公开示范与行为克隆 / 离线学习基线；想先专注数据与算法时很合适。",
+      "first": "加载一个公开示范数据集，跑 BC 或循环行为克隆基线，再做闭环评估。",
+      "gates": [
+        "GPU 推荐"
+      ]
+    },
+    {
+      "id": "diffusion_policy",
+      "name": "Diffusion Policy",
+      "kind": "策略方法原版",
+      "role": "读源码 / 复现",
+      "cats": [
+        "imitation"
+      ],
+      "url": "https://github.com/real-stanford/diffusion_policy",
+      "why": "扩散策略官方代码与 Colab，是理解动作扩散、动作块与时间集成的原始材料。",
+      "first": "先跑状态观测的 Colab；实际训练自己的任务时优先用 LeRobot 或 ManiSkill 的维护实现。",
+      "gates": [
+        "GPU 推荐"
+      ]
+    },
+    {
+      "id": "act",
+      "name": "ACT",
+      "kind": "动作分块原版",
+      "role": "读源码 / 复现",
+      "cats": [
+        "imitation",
+        "real"
+      ],
+      "url": "https://github.com/tonyzhaozh/act",
+      "why": "动作分块与低成本双臂采集的原始仓库；适合读动作块预测和时间集成。",
+      "first": "读模型与训练入口，写下动作块的输入输出形状；实际训练优先用 LeRobot 的 ACT 实现。",
+      "gates": [
+        "GPU 推荐"
+      ]
+    },
+    {
+      "id": "openvla",
+      "name": "OpenVLA",
+      "kind": "开源 VLA",
+      "role": "进阶 · 算力门槛",
+      "cats": [
+        "vla"
+      ],
+      "url": "https://github.com/openvla/openvla",
+      "why": "7B 级开源 VLA，带 LoRA / 全量微调与 LIBERO 评测，适合当第一次真正读改的 VLA 基线。",
+      "first": "先做预训练模型推理或评测，再决定是否微调；README 当前提示 LoRA 微调约需 27GB 以上显存（可调批大小）。",
+      "gates": [
+        "NVIDIA GPU",
+        "微调显存门槛高"
+      ]
+    },
+    {
+      "id": "openpi",
+      "name": "openpi",
+      "kind": "开源 VLA 模型族",
+      "role": "进阶 · 强算力",
+      "cats": [
+        "vla"
+      ],
+      "url": "https://github.com/Physical-Intelligence/openpi",
+      "why": "π0、π0-FAST、π0.5 的开放权重与训练/微调代码，带 LIBERO、ALOHA、DROID 示例。",
+      "first": "按 LIBERO 示例走推理或微调；先核对当前 README 的资源表（快照日：推理 >8GB、LoRA >22.5GB、全量 >70GB 显存，主要在 Ubuntu 22.04 测试）。",
+      "gates": [
+        "NVIDIA GPU 24GB 级",
+        "对 Linux 更友好"
+      ]
+    },
+    {
+      "id": "simplerenv",
+      "name": "SimplerEnv",
+      "kind": "现实到仿真评测",
+      "role": "进阶 · 评测",
+      "cats": [
+        "eval",
+        "sim"
+      ],
+      "url": "https://github.com/allenai/SimplerEnv",
+      "why": "面向真实机器人设置构建的仿真评测环境，用视觉匹配和变体聚合做可扩展评测；帮助你理解仿真评测与真机评测的对应与差距。",
+      "first": "用已支持的预训练策略跑一个环境，比较不同视觉/场景变体下排名是否变化。",
+      "gates": [
+        "GPU 推荐"
+      ]
+    },
+    {
+      "id": "isaac_lab",
+      "name": "Isaac Lab",
+      "kind": "大规模 GPU 仿真平台",
+      "role": "后面再看",
+      "cats": [
+        "sim",
+        "rl"
+      ],
+      "url": "https://github.com/isaac-sim/IsaacLab",
+      "why": "GPU 加速、传感器与任务生态丰富；但首次安装重、依赖多。先把 MuJoCo / Playground 跑熟，再上它收益更高。",
+      "first": "暂缓安装；先确认你已有 NVIDIA 环境并能独立排查驱动与版本问题。快照日 README 为 3.1.0 分支，对应 Isaac Sim 6.3。",
+      "gates": [
+        "NVIDIA GPU",
+        "首次安装较重"
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": "mml-book",
+      "name": "Mathematics for Machine Learning",
+      "kind": "开放教材",
+      "url": "https://mml-book.github.io/"
+    },
+    {
+      "id": "mit_manipulation",
+      "name": "MIT Manipulation",
+      "kind": "开放课程",
+      "url": "https://manipulation.csail.mit.edu/"
+    },
+    {
+      "id": "modernrobotics",
+      "name": "Modern Robotics",
+      "kind": "开放课程",
+      "url": "https://modernrobotics.northwestern.edu/"
+    },
+    {
+      "id": "underactuated",
+      "name": "Underactuated Robotics",
+      "kind": "开放课程",
+      "url": "https://underactuated.mit.edu/"
+    },
+    {
+      "id": "open_x",
+      "name": "Open X-Embodiment",
+      "kind": "开放数据集",
+      "url": "https://github.com/google-deepmind/open_x_embodiment"
+    }
+  ],
+  "projectCats": [
+    [
+      "all",
+      "全部"
+    ],
+    [
+      "sim",
+      "仿真与迁移"
+    ],
+    [
+      "rl",
+      "强化学习"
+    ],
+    [
+      "imitation",
+      "示范学习"
+    ],
+    [
+      "vla",
+      "基础模型"
+    ],
+    [
+      "real",
+      "真机部署"
+    ],
+    [
+      "eval",
+      "评测"
+    ]
+  ],
+  "frontiers": [
+    {
+      "title": "端到端大模型，还是分层系统？",
+      "now": "VLA 直接输出动作，动作块摊薄推理成本；同时大量可部署系统仍是“慢策略 + 快控制器 / 规划器”分层，各用合适频率。",
+      "open": "何时端到端能在长程、接触丰富、高频任务上稳定胜过分层？接口、时戳与失败兜底应该放在哪一层？",
+      "missions": [
+        "M06",
+        "M08",
+        "M10"
+      ]
+    },
+    {
+      "title": "动作怎么表示才既通用又实时？",
+      "now": "离散动作词、连续回归、扩散 / 流匹配动作头、动作块与压缩动作词同时存在；没有一种在全部指标上统治。",
+      "open": "跨本体统一动作空间、动作块长度与控制频率的自适应、低延迟与高精度如何同时拿到？",
+      "missions": [
+        "M04",
+        "M06",
+        "M10"
+      ]
+    },
+    {
+      "title": "机器人数据到底从哪里来？",
+      "now": "真机遥操作与跨本体数据（如 Open X-Embodiment）、仿真合成、网页图文预训练、视频世界模型都在供给数据。",
+      "open": "机器人数据缩放律是否像语言一样可预测？哪种多样性最值钱？合成数据的系统偏差如何不污染策略？",
+      "missions": [
+        "M04",
+        "M05",
+        "M08"
+      ]
+    },
+    {
+      "title": "模仿学习之后，强化学习还值不值得？",
+      "now": "大规模示范预训练加小规模强化学习后训练或在线纠错，在复杂任务上很有吸引力；纯强化学习仍在运动控制与奖励可定义的任务里强。",
+      "open": "稀疏奖励、真机探索安全、样本效率、奖励投机与稳定性；强化学习的收益怎样在公平预算下证明？",
+      "missions": [
+        "M03",
+        "M06",
+        "M11"
+      ]
+    },
+    {
+      "title": "怎样相信一个策略真的更好？",
+      "now": "LIBERO、ManiSkill 等基准，加上真机评测和现实到仿真评测（如 SimplerEnv）形成互补；排行榜推动进步，也带来过拟合。",
+      "open": "仿真排名何时能外推到真机？小样本不确定性、开放世界、长期运行与跨场景鲁棒性怎么统一报告？",
+      "missions": [
+        "M05",
+        "M08",
+        "M11"
+      ]
+    },
+    {
+      "title": "世界模型能当机器人的“想象引擎”吗？",
+      "now": "视频或潜空间预测被用于生成数据、策略评估与规划研究；例如 FlockWorld、VeriWorld 等工作都在这个方向。",
+      "open": "动作条件是否真的因果、长时预测是否一致且物理合理、预测误差如何不误导规划？视频好看不等于会规划。",
+      "missions": [
+        "M07",
+        "M12"
+      ]
+    },
+    {
+      "title": "物理闭环里的安全与对齐怎么定义？",
+      "now": "限幅、约束、运行时监测、回退与人在回路；研究正扩展到环境扰动、危险动作与失败检测（如 EnvTrap、镜子测试）。",
+      "open": "开放世界的安全规格从哪来？不确定性与拒答如何校准？性能与安全之间的帕累托边界怎么测量？",
+      "missions": [
+        "M11",
+        "M09",
+        "M12"
+      ]
+    }
+  ],
+  "viva": [
+    {
+      "id": "V01",
+      "stage": "M01 · 基础",
+      "q": "状态与观测有什么区别？策略的输入到底该放什么？",
+      "a": "状态是在任务定义下足以预测未来的真实变量；观测是传感器给智能体的、可能有噪声、缺失或延迟的部分信息。输入放什么取决于可获取性和马尔可夫性：放原始像素可以，但可能要用历史帧或记忆来补不可观的状态。仿真里用特权状态训练、部署时却拿不到，是另一类迁移差距。"
+    },
+    {
+      "id": "V02",
+      "stage": "M01 · 基础",
+      "q": "为什么旋转矩阵满足正交且行列式为正一？齐次变换与雅可比各解决什么？",
+      "a": "旋转保持长度和夹角且不引入反射，所以旋转矩阵转置乘自身等于单位阵、行列式为正一。齐次变换把旋转和平移合成一个可组合的矩阵；雅可比把关节空间的小变化映到末端位姿或速度的一阶变化，也用于迭代逆解和力传递。数值实现要检查正交化、奇异性和累积误差。"
+    },
+    {
+      "id": "V03",
+      "stage": "M02 · 控制",
+      "q": "PID 三项各干什么？为什么积分会饱和，微分对噪声敏感？",
+      "a": "比例项看现在误差，积分项累积过去误差来消稳态偏差，微分项看误差变化提供阻尼。执行器限幅时积分仍继续累积会饱和：退饱和慢、产生大超调；微分放大高频测量噪声。常用积分限幅、条件积分、抗饱和与测量微分加低通，同时检查控制周期和延迟。"
+    },
+    {
+      "id": "V04",
+      "stage": "M02 · 控制",
+      "q": "LQR 的假设和代价是什么？什么时候你会选 MPC 而不是 LQR？",
+      "a": "LQR 面向线性或线性化系统与二次代价，求反馈增益；优点是稳定性和代价权衡清晰，局限是依赖模型且不显式处理硬约束。MPC 每步在线解有限时域优化，能显式处理输入、状态约束和非线性模型，但付出求解时间、模型误差与实时算力成本。约束关键且算力够时选 MPC；近平衡、无约束可用 LQR。"
+    },
+    {
+      "id": "V05",
+      "stage": "M03 · 强化学习",
+      "q": "PPO 的裁剪目标在限制什么？为什么要用优势而不是回报？",
+      "a": "新旧策略概率比乘优势，裁剪把过大的更新压住，避免一步更新把策略推坏。优势表示这个动作比基线好多少，减方差、把好坏归因于动作而不是状态本身。广义优势估计用参数在偏差与方差间权衡。PPO 的稳定性仍依赖奖励尺度、学习率、批大小和实现细节。"
+    },
+    {
+      "id": "V06",
+      "stage": "M03 · 强化学习",
+      "q": "PPO 与 SAC 的样本效率和稳定性为什么不同？",
+      "a": "PPO 是在策略方法，每批采样数据更新后通常不能反复使用，稳定但样本贵；SAC 是离策略方法，经验回放让数据反复训练动作价值函数，再加熵鼓励探索，通常更省样本，但要处理价值过估计、目标网络、温度调节和实现细节。比较要在同环境、同评估预算、多种子下做。"
+    },
+    {
+      "id": "V07",
+      "stage": "M04 · 示范学习",
+      "q": "行为克隆为什么会复合误差？多模态动作为什么不能用普通均方误差？",
+      "a": "行为克隆只在专家访问过的状态上训练；部署时小误差把策略带到没见过的状态，后续误差不断叠加，形成分布偏移。同一观察可能有多个同样正确的动作，比如从左边或右边绕过障碍；均方误差会平均成撞向中间。需要用能表达多模态的分布（扩散或流）、动作块，或让专家在策略访问的状态上补纠错。"
+    },
+    {
+      "id": "V08",
+      "stage": "M04 · 示范学习",
+      "q": "扩散策略与流匹配策略分别在学什么？推理为什么可能慢？",
+      "a": "扩散策略学从噪声还原动作的去噪过程，推理要迭代多步去噪；流匹配学从简单分布到动作分布的速度场或连续流，可用较少积分步。两者都能表达多模态动作分布，但迭代采样增加延迟，还要算上调度、精度和动作块带来的反应延迟。"
+    },
+    {
+      "id": "V09",
+      "stage": "M04 · 示范学习",
+      "q": "ACT 的动作块与时间集成解决什么问题？代价是什么？",
+      "a": "动作块一次预测未来一段动作，而不是每一步独立预测，减少输入滞后与抖动并缓解复合误差；时间集成把重叠窗口的预测加权融合，让动作更平滑。代价是块内反应变慢、不能立刻按新观测重规划；块长与控制频率或延迟不匹配会超调、振荡。"
+    },
+    {
+      "id": "V10",
+      "stage": "M05 · 评测",
+      "q": "怎样设计一个让审稿人和面试官都信服的机器人评测？",
+      "a": "先冻结任务定义、成功判据、初始状态或种子、每条件试次数和计算预算；与同预算基线在相同条件下配对；报告分母、成功率与区间、多个训练种子的波动、耗时和失败分类；预先定义分布外切片并保留原始日志与视频。不能看到结果后换指标，也不能只挑最好的一次。"
+    },
+    {
+      "id": "V11",
+      "stage": "M08 · 仿真到现实",
+      "q": "仿真到现实的差距，你会怎么分层排查？",
+      "a": "先校准相机、手眼变换、时钟与通信，再测观测噪声、动作延迟、限幅与执行器跟踪误差；然后看动力学差异，包括质量、摩擦、阻尼、柔顺与接触；最后看任务和视觉分布。用真实日志回放、系统辨识或残差模型定位，再决定是改控制器、做域随机化还是补数据。不要一开始就把所有东西都随机化。"
+    },
+    {
+      "id": "V12",
+      "stage": "M08 · 仿真到现实",
+      "q": "系统辨识与域随机化各解决什么？域随机化为什么不是越大越好？",
+      "a": "系统辨识用轨迹数据估计质量、摩擦、延迟等参数，让仿真更接近目标实机；域随机化在训练分布里随机采样这些参数或外观，让策略见过更多变化。范围过宽会让策略为了覆盖不相关甚至不可能的条件而变保守，挤占模型容量、降低平均性能；而且它假定目标仍落在训练分布里，超出覆盖仍需在线辨识或自适应。"
+    },
+    {
+      "id": "V13",
+      "stage": "M08 · 仿真到现实",
+      "q": "怎么标定相机到机械臂的坐标变换？怎么知道标对了？",
+      "a": "典型做法是手眼标定：让机械臂移动到多个位姿，采集已知标记或标定板的相机观测，解出相机到基座或末端的旋转和平移；相机装在手爪上与固定在外部时，标定方程不同。验证不能只看内参重投影误差，要闭环把一个已知点从相机坐标变到基座，让末端去对齐或触碰，量三维残差。还要检查时间戳、镜头畸变、深度尺度和工具中心点。"
+    },
+    {
+      "id": "V14",
+      "stage": "M07 · 读懂 VLA",
+      "q": "RT-2 或 OpenVLA 这类模型为什么值得做？网页预训练到底买到了什么、没买到什么？",
+      "a": "买到的主要是语义先验、开放词汇识别和把已有技能映射到新对象、新指令的泛化；不等于凭空获得新的灵巧技能。动作能力仍受机器人数据分布、本体动作空间和控制频率限制。如果任务是窄分布、固定物体、固定场景，小专用策略往往更省、更准；比较要同任务、同预算。"
+    },
+    {
+      "id": "V15",
+      "stage": "M07 · 读懂 VLA",
+      "q": "离散动作词、连续回归、扩散 / 流匹配动作头，各自适合什么情形？",
+      "a": "离散动作词能复用语言模型词表与交叉熵，但有分箱量化误差、词表占用和推理速度问题；连续回归简单、训练稳定，适合单峰动作，却会平滑多模态；扩散和流匹配能表达多模态相关动作，但通常要迭代采样，需动作块或蒸馏来压低延迟。选择要看数据分布、精度要求、控制频率和算力。"
+    },
+    {
+      "id": "V16",
+      "stage": "M06 · 适配 VLA",
+      "q": "为什么离线动作误差更低，不一定闭环成功率更高？",
+      "a": "离线数据多来自专家轨迹，不覆盖策略自己会到达的误差状态；闭环会累积小偏差。离线指标还会掩盖推理延迟、动作块时序、多模态动作被平均以及动作频率与控制器的错配。模型在离线数据上更准，可能只是更会背专家分布，而不是更会在自己的错误中恢复。"
+    },
+    {
+      "id": "V17",
+      "stage": "M07 · 前沿",
+      "q": "世界模型或视频生成模型能预测未来，是否就等于会规划？",
+      "a": "不等于。预测画面逼真，不代表动作条件准确、长时一致，或能提取出可执行动作。规划还需要目标与代价、可控性、约束和闭环校正；模型误差会在多步推演中累积。评价要看它对下游规划或控制的收益，而不只是像素或生成质量。"
+    },
+    {
+      "id": "V18",
+      "stage": "M10 · 时序",
+      "q": "为什么机器人系统常见“慢策略 + 快控制器”的分层？什么时候端到端更合适？",
+      "a": "大模型策略可能只有几赫兹到几十赫兹，而稳定控制、力控或伺服往往需要更高频率；分层让慢策略出子目标或动作块，快控制器负责稳定、跟踪、限幅与回退。端到端减少接口和人工瓶颈，数据足够时可能更强，但推理延迟、安全约束与跨本体迁移更难。实际系统常是混合架构。"
+    },
+    {
+      "id": "V19",
+      "stage": "M05 · 评测",
+      "q": "只做 20 次试验，怎么报告成功率才不误导？",
+      "a": "先报清成功定义、分母、试验条件与初始状态分布，以及样本是否独立；用二项比例的 95% 置信区间（如威尔逊区间）表达有限样本不确定性，不要把 16/20 等于 80% 说成精确能力。有多个训练种子时还要报告种子间波动；不同条件用配对初始状态和同预算。切片多时别挑最大波动当结论。"
+    },
+    {
+      "id": "V20",
+      "stage": "M09–M11 · 安全",
+      "q": "真实机器人系统怎么做安全兜底？",
+      "a": "硬件上有硬限位、限速、限力、工作空间限制、急停与断电保持；软件上有动作裁剪、滤波、超时停机、状态监控与异常检测，以及回退控制器或人工接管。上真机前从空载低速、低能量测试开始，写风险清单与验证记录。学习策略不是安全认证，最坏情况要由独立的保护层接住。"
+    },
+    {
+      "id": "V21",
+      "stage": "M09–M11 · 调试",
+      "q": "你会怎么系统地 调试 一次真机失败，而不是乱调模型？",
+      "a": "先固定一个能复现的失败场景，收集同步的真机观测、策略输出、下发给控制器的动作与时序，判断是没看见、没选对、没送到、没跟踪上，还是环境本就不该这样做。能在仿真复现就回放真实状态与日志；逐层排除，一次只改一个因素，用固定的评测集验证。不要同时换模型、数据和相机。"
+    },
+    {
+      "id": "V22",
+      "stage": "M12 · 项目",
+      "q": "怎样让一个项目看起来有研究味道，而不是课程作业？",
+      "a": "围绕一个具体、可证伪的问题；与公平基线比；做能区分机制的消融；报告多种子、不确定性、失败分类和边界；说清数据与算力预算；开源复现步骤、日志与演示视频。还需要能讲清一个与预期相反的结果以及下一步，而不是堆模型名和只报最好看的分数。"
+    },
+    {
+      "id": "V23",
+      "stage": "M04–M06 · 选型",
+      "q": "面试官质疑“你为什么要用扩散策略，不用均方误差回归”，怎么答？",
+      "a": "先判断任务的动作是否真的多模态：同一观察是否有多个同样有效但不连续的动作。如果有，均方误差会平均成坏动作；如果没有，简单回归可能更稳更快。再用同预算、同闭环协议比较，并拿失败视频或动作分布证据说明是否真是多模态，而不是因为扩散策略热门。"
+    },
+    {
+      "id": "V24",
+      "stage": "M12 · 研究品味",
+      "q": "在你关注的前沿里，选一个最想验证的假设，给一个最小研究计划。",
+      "a": "开放题，没有唯一答案。合格骨架：一句可证伪的假设；为什么重要、相对谁；最小实验与要改变的变量；固定哪些基线、数据、算力与评价指标；什么结果会否定假设；若成立或不成立的下一步。要明确区分论文已经证明的、你自己的推断和未知，不能把名词堆成计划。"
+    }
+  ],
+  "careers": [
+    {
+      "no": "ROLE 01 / LEARNING",
+      "title": "机器人学习 / VLA 算法",
+      "signal": "能训练、适配、诊断和公平评测策略；懂数据、动作表示与实时性，能把论文主张拆成实验。",
+      "proof": "旗舰题选策略微调或 VLA 复现；把 ACT / Diffusion Policy 当强基线；有 M06–M07、M10、M12 证据。",
+      "plus": "额外加分：前沿论文精读与复现、开源贡献、更大规模实验或论文；本路线不替代系统的机器学习理论训练。"
+    },
+    {
+      "no": "ROLE 02 / SIM2REAL",
+      "title": "仿真到现实 / 机器人软件",
+      "signal": "能把仿真、标定、系统辨识、时延、部署和安全接成可靠系统，遇到问题能分层定位。",
+      "proof": "SO-101 系统辨识 → 部署报告，加上端到端时序优化和压力测试；M02、M08–M11、M12 证据最相关。",
+      "plus": "额外加分：C++、NVIDIA 的并行计算平台 CUDA、Linux、实时通信、Isaac Lab 或真实硬件项目经验；只做仿真要在面试里说清边界。"
+    },
+    {
+      "no": "ROLE 03 / CONTROL & LEARNING",
+      "title": "控制 / 强化学习",
+      "signal": "控制推导和实现过硬，能训练并解释策略，能分析稳定性、约束、时延与鲁棒性。",
+      "proof": "PID / LQR / MPC 对照 + PPO 或 SAC 多种子 + 对延迟、噪声和迁移的诊断；M02–M03、M08、M10–M12。",
+      "plus": "额外加分：现代控制、MPC、最优控制、更多机器人动力学；只会调强化学习库不够。"
+    },
+    {
+      "no": "ROLE 04 / DATA & EVALUATION",
+      "title": "数据 / 评测工程",
+      "signal": "会定义指标、搭可信评测、管道化数据，并把失败分析变成可执行的改进。",
+      "proof": "可重跑评测器 + 预注册压力矩阵 + 数据消融与失败分类；M04–M05、M08、M10–M12。",
+      "plus": "额外加分：统计、数据工程、可视化与系统设计；只做“排行榜分数表”不够。"
+    }
+  ]
+}
+
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const DATA = JSON.parse(document.getElementById('guide-data').textContent);
+  const STORE_KEY = 'embodied-intelligence-roadmap-v1';
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const esc = (value) => String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const rich = (value) => esc(value).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const missionById = new Map(DATA.missions.map((m) => [m.id, m]));
+  const actById = new Map(DATA.acts.map((a) => [a.id, a]));
+  const projectById = new Map(DATA.projects.map((p) => [p.id, p]));
+  const resourceById = new Map([...DATA.projects, ...DATA.anchors].map((p) => [p.id, p]));
+  const validEvidence = new Set(DATA.missions.flatMap((m) => m.pass.map((p) => p.id)));
+  const validViva = new Set(DATA.viva.map((v) => v.id));
+  const trackIds = Object.keys(DATA.tracks);
+  const totalEvidence = validEvidence.size;
+  const totalHours = DATA.missions.reduce((sum, m) => sum + m.hours, 0);
+  const motionReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const freshState = () => ({ checks: {}, viva: {}, track: 'learning', hours: 10 });
+
+  function sanitizeState(raw) {
+    const base = freshState();
+    if (!raw || typeof raw !== 'object') return base;
+    const source = raw.state && typeof raw.state === 'object' ? raw.state : raw;
+    const out = freshState();
+
+    if (source.checks && typeof source.checks === 'object' && !Array.isArray(source.checks)) {
+      validEvidence.forEach((id) => {
+        if (source.checks[id] === true) out.checks[id] = true;
+      });
+    }
+    if (source.viva && typeof source.viva === 'object' && !Array.isArray(source.viva)) {
+      validViva.forEach((id) => {
+        if (source.viva[id] === 'ok' || source.viva[id] === 'stuck') out.viva[id] = source.viva[id];
+      });
+    }
+    if (typeof source.track === 'string' && trackIds.includes(source.track)) out.track = source.track;
+    if (typeof source.hours === 'number' && DATA.hoursOptions.includes(source.hours)) out.hours = source.hours;
+    return out;
+  }
+
+  let state;
+  let storageWorks = true;
+  try {
+    const saved = localStorage.getItem(STORE_KEY);
+    state = saved ? sanitizeState(JSON.parse(saved)) : freshState();
+  } catch (error) {
+    state = freshState();
+    storageWorks = false;
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (error) {
+      storageWorks = false;
+    }
+  }
+
+  let toastTimer = null;
+  function toast(message) {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  function countEvidence() {
+    return Array.from(validEvidence).filter((id) => state.checks[id] === true).length;
+  }
+
+  function missionDone(mission) {
+    return mission.pass.every((p) => state.checks[p.id] === true);
+  }
+
+  function actStats(act) {
+    const missions = act.missions.map((id) => missionById.get(id));
+    const total = missions.reduce((sum, m) => sum + m.pass.length, 0);
+    const done = missions.reduce((sum, m) => sum + m.pass.filter((p) => state.checks[p.id] === true).length, 0);
+    return { total, done };
+  }
+
+  // ---------- static-ish content renderers ----------
+  function renderLayers() {
+    const layers = DATA.layers.map((layer) => {
+      const missionLinks = layer.missions.map((id) => {
+        const mission = missionById.get(id);
+        return `<a href="#mission-${id}" aria-label="${id} ${esc(mission.title)}">${id}</a>`;
+      }).join('');
+      return `
+        <article class="layer" style="--layer-color:${layer.color}">
+          <span class="layer-n">${layer.id}</span>
+          <h3 class="layer-name">${esc(layer.name)}<small>${esc(layer.en)}</small></h3>
+          <p class="layer-question"><b>${esc(layer.question)}</b>${esc(layer.detail)}</p>
+          <div class="layer-missions">${missionLinks}</div>
+        </article>`;
+    }).join('');
+    $('#layers').innerHTML = `<div class="layer-stack">${layers}</div>
+      <p class="scope-note"><b>范围边界</b>这张图以操作、控制与机器人学习为主线，覆盖从仿真到真机的核心闭环；它不是同步定位与建图（Simultaneous Localization and Mapping, SLAM）、机械结构设计、嵌入式硬件或三维视觉的完整专业课程。若目标岗位偏这些方向，需要补对应专项；本图的迁移、评测与工程证据仍然适用。</p>`;
+  }
+
+  // ---------- route builder ----------
+  function routeHTML() {
+    const track = DATA.tracks[state.track];
+    const focus = DATA.tracksFocus[state.track];
+    const focusLabels = DATA.tracksFocusLabels;
+    const weeks = Math.ceil(totalHours / state.hours);
+    const months = (weeks / 4.345).toFixed(1).replace(/\.0$/, '');
+    const trackButtons = trackIds.map((id) => {
+      const item = DATA.tracks[id];
+      return `<button type="button" class="select-btn" data-track="${id}" aria-pressed="${state.track === id}" title="${esc(item.name)}">${esc(item.short)}</button>`;
+    }).join('');
+    const hourButtons = DATA.hoursOptions.map((h) => `<button type="button" class="select-btn" data-hours="${h}" aria-pressed="${state.hours === h}">${h} 小时 / 周</button>`).join('');
+    const focusChips = focus.map((id) => {
+      const mission = missionById.get(id);
+      return `<span><b>${id}</b>${esc(focusLabels[id] || mission.title)}</span>`;
+    }).join('');
+
+    return `
+      <div class="route-shell">
+        <div class="route-inner">
+          <div class="route-controls">
+            <fieldset>
+              <legend>① 我想主攻的方向</legend>
+              <div class="select-row">${trackButtons}</div>
+            </fieldset>
+            <fieldset>
+              <legend>② 每周能稳定投入的时间</legend>
+              <div class="select-row">${hourButtons}</div>
+            </fieldset>
+            <p class="route-how">所有方向共用 13 关主干，不跳过控制、学习、迁移与交付；选择只改变“加练哪些任务、旗舰作品怎么选题”。周数是排期工具，不是录用保证；设备、补课、算力排队与求职时间另算。</p>
+          </div>
+          <div class="route-live" aria-live="polite">
+            <p class="k">YOUR ROUTE · 投入估算</p>
+            <div class="eta-wrap"><span class="eta-number">${weeks}</span><span class="eta-unit">周</span></div>
+            <p class="eta-copy">按每周 ${state.hours} 小时：约 ${months} 个月完成核心路线。13 个任务共 ${totalHours} 小时，不含补课、等设备、算力排队与求职。</p>
+            <div class="eta-meta">
+              <span class="chip">${esc(track.name)}</span>
+              <span class="chip">${focus.length} 个加练点</span>
+              <span class="chip">13 关共同主干</span>
+            </div>
+            <div class="focus-block">
+              <h4>${esc(track.blurb)}</h4>
+              <p>${esc(track.add)}</p>
+              <div class="focus-list">${focusChips}</div>
+              <p style="margin-top:10px">${esc(track.role)}</p>
+            </div>
+          </div>
+        </div>
+        <div class="route-start">
+          <strong>今天就起步：</strong><span>跑通 Gymnasium 的 Pendulum 随机策略</span><span class="arrow" aria-hidden="true">→</span><span>48 小时内完成 M01</span><span class="arrow" aria-hidden="true">→</span><span>14 天内交出 M02 的控制对比</span>
+        </div>
+      </div>`;
+  }
+
+  function renderRoute() {
+    $('#route-app').innerHTML = routeHTML();
+  }
+
+  // ---------- missions ----------
+  const shortTitles = {
+    M01: '数学与代码', M02: '闭环控制', M03: '强化学习', M04: '示范学习', M05: '可信评测',
+    M06: '适配 VLA', M07: '读懂 VLA', M08: '仿真到现实', M09: '上真机', M10: '推理时序',
+    M11: '压力测试', M12: '旗舰作品', M13: '求职口试'
+  };
+
+  function renderRoadmapStrip() {
+    $('#roadmap-strip').innerHTML = DATA.missions.map((m) => `
+      <a class="road-item" data-road="${m.id}" href="#mission-${m.id}" title="${esc(m.title)}">
+        <span class="dot">${m.id.slice(1)}</span>${esc(shortTitles[m.id])}
+      </a>`).join('');
+  }
+
+  function projectChips(repoIds) {
+    return repoIds.map((id) => {
+      const resource = resourceById.get(id);
+      if (!resource) return '';
+      return `<a class="project-link" href="${esc(resource.url)}" target="_blank" rel="noopener noreferrer" title="${esc(resource.kind || '')}">${esc(resource.name)} <span aria-hidden="true">↗</span></a>`;
+    }).join('');
+  }
+
+  function missionHTML(m) {
+    const act = actById.get(m.act);
+    const solutions = m.solutions.map((s) => `<tr><td>${rich(s.name)}</td><td>${rich(s.how)}</td><td>${rich(s.limit)}</td></tr>`).join('');
+    const questions = m.questions.map((q) => `<li>${rich(q)}</li>`).join('');
+    const constraints = m.constraints.map((c) => `<li>${rich(c)}</li>`).join('');
+    const steps = m.steps.map((s) => `<li>${rich(s)}</li>`).join('');
+    const tags = m.learnTags.map((t) => `<span class="chip">${esc(t)}</span>`).join('');
+    const proofs = m.pass.map((p) => `
+      <label class="proof">
+        <input type="checkbox" data-check="${p.id}" ${state.checks[p.id] ? 'checked' : ''}>
+        <span class="proof-copy">
+          <span class="proof-text">${rich(p.text)}</span>
+          <span class="proof-proof"><b>验收物</b>${rich(p.proof)}</span>
+        </span>
+      </label>`).join('');
+
+    return `
+      <details class="mission" id="mission-${m.id}" data-id="${m.id}" ${m.id === 'M01' ? 'open' : ''}>
+        <summary>
+          <span class="mission-no">${m.id}</span>
+          <span class="mission-title">
+            <span class="mini-kicker">${esc(act.kicker)}<span class="focus-flag">当前路线加练</span></span>
+            <h4>${esc(m.title)}</h4>
+          </span>
+          <span class="mission-meta">
+            <span class="mh">≈ ${m.hours} h</span>
+            <span class="pr">先修：${esc(m.prereq)}</span>
+          </span>
+          <span class="mission-status" data-status>0 / ${m.pass.length}</span>
+          <span class="mission-plus" aria-hidden="true"></span>
+        </summary>
+        <div class="mission-body">
+          <div class="mission-cols">
+            <div>
+              <div class="prose-block">
+                <h5 class="mini-title">真实问题 <span class="en">Problem</span></h5>
+                <p class="problem-text">${rich(m.problem)}</p>
+              </div>
+              <div class="prose-block">
+                <h5 class="mini-title">上桌要能回答 <span class="en">Questions</span></h5>
+                <ol class="q-list">${questions}</ol>
+              </div>
+              <div class="prose-block">
+                <h5 class="mini-title">解法不是一条 <span class="en">Solution spectra</span></h5>
+                <p class="scroll-hint">表格可左右滑动，查看完整的“失效边界” →</p>
+                <div class="sol-scroll">
+                  <table class="sol-table">
+                    <thead><tr><th>路线</th><th>机制与收益</th><th>失效边界 / 代价</th></tr></thead>
+                    <tbody>${solutions}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <aside>
+              <div class="side-box">
+                <h5 class="mini-title">约束 <span class="en">Constraints</span></h5>
+                <ul>${constraints}</ul>
+              </div>
+              <div class="side-box">
+                <h5 class="mini-title">动手交付 <span class="en">Build</span></h5>
+                <p><strong>${esc(m.projectTitle)}</strong></p>
+                <ul>${steps}</ul>
+                <p class="project-caption">公开项目与理论锚点（选一个主线，不要全装）：</p>
+                <div class="project-links">${projectChips(m.repos)}</div>
+              </div>
+              <div class="side-box">
+                <h5 class="mini-title">知识抓手 <span class="en">Ideas</span></h5>
+                <div class="learn-tags"><div class="tag-row">${tags}</div></div>
+              </div>
+            </aside>
+          </div>
+          <div class="evidence-box">
+            <div class="evidence-head">
+              <h4><span class="ico" aria-hidden="true">✓</span>过关证据</h4>
+              <small>勾选即存到本机 · 没有 可核验产物 不勾</small>
+            </div>
+            ${proofs}
+          </div>
+        </div>
+      </details>`;
+  }
+
+  function renderMissions() {
+    const groups = DATA.acts.map((act) => {
+      const missions = act.missions.map((id) => missionById.get(id));
+      const hours = missions.reduce((sum, m) => sum + m.hours, 0);
+      const total = actStats(act).total;
+      const cards = missions.map(missionHTML).join('');
+      return `
+        <section class="act" style="--act-color:${act.color}" aria-labelledby="act-${act.id}">
+          <div class="act-head">
+            <span class="act-roman" aria-hidden="true">${act.id}</span>
+            <div class="act-copy">
+              <span class="act-kicker">Act ${act.id} · ${esc(act.en)}</span>
+              <h3 id="act-${act.id}">${esc(act.title)}</h3>
+              <p>${esc(act.summary)}</p>
+            </div>
+            <div class="act-meta">
+              <span class="hours">${missions.length} 个任务 · 约 ${hours} h</span>
+              <span class="act-progress"><span class="bar"><i data-act-bar="${act.id}"></i></span><span><b data-act-frac="${act.id}">0</b> / ${total}</span></span>
+            </div>
+          </div>
+          <div class="mission-list">${cards}</div>
+        </section>`;
+    }).join('');
+    $('#missions-app').innerHTML = groups;
+    syncProgressUI();
+  }
+
+  function syncMissionFocus() {
+    const focus = new Set(DATA.tracksFocus[state.track] || []);
+    $$('.mission[data-id]').forEach((node) => {
+      node.classList.toggle('is-focus', focus.has(node.dataset.id));
+    });
+  }
+
+  function syncProgressUI() {
+    const done = countEvidence();
+    $$('[data-nav-done]').forEach((el) => { el.textContent = done; });
+    $$('[data-total-evidence]').forEach((el) => { el.textContent = totalEvidence; });
+
+    DATA.missions.forEach((m) => {
+      const node = document.getElementById(`mission-${m.id}`);
+      if (!node) return;
+      const passDone = m.pass.filter((p) => state.checks[p.id] === true).length;
+      const isDone = missionDone(m);
+      node.classList.toggle('is-done', isDone);
+      const status = $('[data-status]', node);
+      if (status) status.textContent = `${passDone} / ${m.pass.length}`;
+      $$(`[data-road="${m.id}"]`).forEach((link) => link.classList.toggle('is-done', isDone));
+    });
+
+    DATA.acts.forEach((act) => {
+      const stats = actStats(act);
+      const bar = $(`[data-act-bar="${act.id}"]`);
+      if (bar) bar.style.width = `${stats.total ? Math.round((stats.done / stats.total) * 100) : 0}%`;
+      const frac = $(`[data-act-frac="${act.id}"]`);
+      if (frac) frac.textContent = stats.done;
+    });
+
+    syncMissionFocus();
+  }
+
+  // ---------- project library ----------
+  let projectFilter = 'all';
+
+  function gateClass(label) {
+    if (/GPU|显存|NVIDIA|Linux|Windows/.test(label)) return ' gpu';
+    if (/真机|SO-101|硬件/.test(label)) return ' hardware';
+    return '';
+  }
+
+  function countsForProjectCategory(cat) {
+    return cat === 'all' ? DATA.projects.length : DATA.projects.filter((p) => p.cats.includes(cat)).length;
+  }
+
+  function renderProjects() {
+    const buttons = DATA.projectCats.map(([id, label]) => `<button type="button" class="filter-btn" data-project-filter="${id}" aria-pressed="${projectFilter === id}">${esc(label)} <span>${countsForProjectCategory(id)}</span></button>`).join('');
+    const cards = DATA.projects.map((p) => {
+      const gates = p.gates.map((g) => `<span class="gate${gateClass(g)}">${esc(g)}</span>`).join('');
+      return `
+        <article class="project-card" data-project="${p.id}" data-cats="${p.cats.join(' ')}">
+          <div class="project-card-top"><span class="project-kind">${esc(p.kind)}</span><span class="project-role">${esc(p.role)}</span></div>
+          <h3><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)} <span aria-hidden="true">↗</span></a></h3>
+          <p class="project-why">${rich(p.why)}</p>
+          <p class="project-first"><b>第一件事</b>${rich(p.first)}</p>
+          <div class="project-gate">${gates}</div>
+          <div class="project-foot"><a class="btn btn-small btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">打开官方仓库 <span aria-hidden="true">↗</span></a></div>
+        </article>`;
+    }).join('');
+    $('#projects-app').innerHTML = `
+      <div class="project-toolbar" role="group" aria-label="按类别筛选开放项目">${buttons}</div>
+      <div class="project-grid">${cards}</div>
+      <p class="viva-tip">上手顺序建议：Gymnasium + Stable-Baselines3 → MuJoCo Playground → LeRobot / ManiSkill → LIBERO → OpenVLA 或 openpi（按算力二选一）。先熟一个栈，再横向读。信息快照：2026-12-21。</p>`;
+    syncProjectFilter();
+  }
+
+  function syncProjectFilter() {
+    $$('#projects-app [data-project-filter]').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.projectFilter === projectFilter));
+    });
+    $$('#projects-app .project-card').forEach((card) => {
+      card.hidden = !(projectFilter === 'all' || card.dataset.cats.split(' ').includes(projectFilter));
+    });
+  }
+
+  // ---------- frontier ----------
+  function renderFrontiers() {
+    const cards = DATA.frontiers.map((f, i) => {
+      const links = f.missions.map((id) => `<a href="#mission-${id}">${id} ${esc(shortTitles[id])} →</a>`).join('<span aria-hidden="true"> · </span>');
+      return `
+        <article class="frontier-card">
+          <span class="frontier-index">DEBATE ${pad2(i + 1)} / ${pad2(DATA.frontiers.length)}</span>
+          <h3>${esc(f.title)}</h3>
+          <div class="frontier-now"><b>现在已经有什么</b>${rich(f.now)}</div>
+          <div class="frontier-open"><b>还没解决什么</b>${rich(f.open)}</div>
+          <div class="frontier-foot"><span>动手碰它：</span><span>${links}</span></div>
+        </article>`;
+    }).join('');
+    $('#frontiers').innerHTML = `<div class="frontier-grid">${cards}</div>`;
+  }
+
+  // ---------- oral defense ----------
+  function vivaHTML() {
+    const cards = DATA.viva.map((v) => `
+      <details class="viva-card" id="viva-${v.id}" data-viva="${v.id}">
+        <summary>
+          <span class="viva-no">${v.id}</span>
+          <span><span class="viva-q">${esc(v.q)}</span><span class="viva-stage">${esc(v.stage)}</span></span>
+          <span class="viva-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="viva-answer">
+          <div class="label">答题骨架</div>
+          <p>${rich(v.a)}</p>
+          <div class="viva-rate" role="group" aria-label="自评 ${v.id}">
+            <button type="button" class="rate-btn" data-viva-rate="${v.id}" data-rating="ok" aria-pressed="false">能讲清</button>
+            <button type="button" class="rate-btn" data-viva-rate="${v.id}" data-rating="stuck" aria-pressed="false">还卡住</button>
+          </div>
+        </div>
+      </details>`).join('');
+
+    return `
+      <div class="viva-top">
+        <div class="viva-status">
+          <b data-viva-ok>0</b><span>/ ${DATA.viva.length} 题能讲清</span>
+          <span class="sub">｜ 还卡住 <span data-viva-stuck>0</span> 题</span>
+        </div>
+        <div class="viva-actions">
+          <button type="button" class="btn btn-small btn-primary" data-action="random-viva">随机抽一题 <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="viva-grid">${cards}</div>
+      <p class="viva-tip">建议节奏：先口述 60–90 秒，再展开对答案；答不完整就标“还卡住”，回到对应任务的“动手交付”补作品。能复述答案不是目标，能换一个例子、换一个约束仍然讲对才是。</p>`;
+  }
+
+  function renderViva() {
+    $('#viva-app').innerHTML = vivaHTML();
+    syncVivaUI();
+  }
+
+  function syncVivaUI() {
+    let ok = 0;
+    let stuck = 0;
+    DATA.viva.forEach((v) => {
+      const rating = state.viva[v.id];
+      if (rating === 'ok') ok += 1;
+      if (rating === 'stuck') stuck += 1;
+      const card = document.getElementById(`viva-${v.id}`);
+      if (!card) return;
+      card.classList.toggle('is-mastered', rating === 'ok');
+      card.classList.toggle('is-stuck', rating === 'stuck');
+      $$('[data-viva-rate]', card).forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.rating === rating));
+      });
+    });
+    $$('[data-viva-ok]').forEach((el) => { el.textContent = ok; });
+    $$('[data-viva-stuck]').forEach((el) => { el.textContent = stuck; });
+  }
+
+  function randomViva() {
+    const unmastered = DATA.viva.filter((v) => state.viva[v.id] !== 'ok');
+    const pool = unmastered.length ? unmastered : DATA.viva;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    const card = document.getElementById(`viva-${pick.id}`);
+    if (!card) return;
+    card.open = true;
+    card.scrollIntoView({ behavior: motionReduced ? 'auto' : 'smooth', block: 'center' });
+    const summary = $('summary', card);
+    if (summary) window.setTimeout(() => summary.focus({ preventScroll: true }), motionReduced ? 0 : 380);
+    toast(`抽到 ${pick.id} · ${pick.stage}`);
+  }
+
+  // ---------- careers & progress dashboard ----------
+  function renderCareers() {
+    const cards = DATA.careers.map((c) => `
+      <article class="role-card">
+        <div class="role-no">${esc(c.no)}</div>
+        <h3>${esc(c.title)}</h3>
+        <p><b>面试信号：</b>${esc(c.signal)}</p>
+        <p><b>拿什么证明：</b>${esc(c.proof)}</p>
+        <p class="plus">${esc(c.plus)}</p>
+      </article>`).join('');
+    $('#careers').innerHTML = `<div class="role-grid">${cards}</div>
+      <p class="viva-tip"><b>现实边界：</b>只靠这条路线和本科学历，通常对应的是机器人学习、仿真、控制或评测方向的实习与初级应用岗位；若要冲前沿研究科学家岗位，通常还需要研究生训练、论文或很强的研究作品。不同地区、公司与团队的岗位描述差异很大，以真实招聘要求为准。</p>`;
+  }
+
+  function renderDashboard() {
+    const done = countEvidence();
+    const rows = DATA.acts.map((act) => {
+      const stats = actStats(act);
+      const pct = stats.total ? Math.round((stats.done / stats.total) * 100) : 0;
+      return `
+        <div class="dash-row">
+          <span class="dn">${act.id} · ${esc(act.kicker)}</span>
+          <span class="dbar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+          <span class="dv">${stats.done} / ${stats.total}</span>
+        </div>`;
+    }).join('');
+
+    $('#dashboard').innerHTML = `
+      <div class="dash">
+        <section class="dash-panel" aria-labelledby="dash-title">
+          <h3 id="dash-title">我的证据板</h3>
+          <p class="dash-sub">只算你亲自勾选的“过关证据”，不算浏览时长、收藏链接或读完的论文。每关至少两条都过关，才算该任务完成。</p>
+          <div class="dash-big"><b>${done}</b><span>/ ${totalEvidence} 条证据已存证</span></div>
+          ${rows}
+          <div class="mini-boundary">真机证据（m09a）没有硬件时保持未完成，不拿仿真替代。面试里能讲清“没做到什么”比虚构一次成功更可信。</div>
+        </section>
+        <section class="dash-panel" aria-labelledby="data-title">
+          <h3 id="data-title">把进度带走</h3>
+          <p class="dash-sub">进度只存在当前浏览器，不会上传。换设备前点“导出进度”，会下载一份 JavaScript 对象表示法（JavaScript Object Notation, JSON）文件；导入只接受本页已知的任务与口试编号。</p>
+          <div class="dash-actions">
+            <button type="button" class="btn btn-small btn-primary" data-action="export">导出进度 JSON</button>
+            <button type="button" class="btn btn-small" data-action="import">导入进度</button>
+            <button type="button" class="btn btn-small btn-ghost" data-action="reset">清空进度</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden>
+          </div>
+          <p class="dash-note">${storageWorks ? '本地存储当前可用。刷新后勾选和口试自评仍在。' : '浏览器禁用了本地存储；本次勾选只在当前页面有效，请及时导出。'}导出文件不含任何个人信息，只有路线选择、勾选与自评。</p>
+          <p class="dash-note">想要更硬的证据？把每条勾选对应的代码、命令、图表或视频链接放进你的项目 README，让面试官能独立核对。</p>
+        </section>
+      </div>
+      <div class="finish">
+        <div>
+          <h3>不必先成为全才，再开始。</h3>
+          <p>这套路线刻意把“先学完所有数学、再学控制、再学学习、最后碰机器人”的线性执念拆掉：每一关都先交付一个最小闭环，再补理论深度。你会在做 M04 时重新理解 M01 的梯度，在 M08 时回头重读 M02 的延迟。</p>
+          <ul class="not-list">
+            <li>不必先买人形机器人：仿真、桌面臂 SO-101 与公开数据足以走完前八关的大部分。</li>
+            <li>不必同时装五个仿真器、刷遍所有基础模型：先熟一条主线栈，再用别的做对照。</li>
+            <li>不必把每个基准刷到第一：一个有公平基线、消融和失败分析的改进，比虚高的分数更能证明你。</li>
+            <li>也不主张纯仿真在所有岗位都能替代真机：偏部署、迁移和机器人学习时，真机证据很重要；没有就诚实留白，并补上可核验的替代证据。</li>
+          </ul>
+        </div>
+        <div class="first-14">
+          <h4>头 14 天：只交三件小东西</h4>
+          <ol>
+            <li><strong>第 1–3 天：</strong>建好 Python 环境，跑通 Gymnasium 的 Pendulum 随机策略循环，记录张量形状与回报。</li>
+            <li><strong>第 4–7 天：</strong>完成 M01 的坐标变换测试与数值梯度检查；写成半页 README，让别人能重跑。</li>
+            <li><strong>第 8–14 天：</strong>完成 M02 的 PID / LQR 对比，至少 20 组初值与一个延迟注入实验；把图交给同伴挑错。</li>
+          </ol>
+          <p style="margin-top:10px">做完后，回到 M01、M02 勾选证据。不要等“准备好了”再开始。</p>
+        </div>
+      </div>`;
+  }
+
+  // ---------- state mutations ----------
+  function refreshAfterStateChange() {
+    saveState();
+    syncProgressUI();
+    renderDashboard();
+  }
+
+  function resetAll() {
+    state = freshState();
+    saveState();
+    renderRoute();
+    renderMissions();
+    renderViva();
+    renderDashboard();
+    toast('已清空本机进度');
+  }
+
+  function exportProgress() {
+    const payload = { app: 'embodied-intelligence-roadmap', version: 1, exportedAt: new Date().toISOString(), state };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'embodied-roadmap-progress.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('已生成进度文件');
+  }
+
+  function importProgress(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        state = sanitizeState(parsed);
+        saveState();
+        renderRoute();
+        renderMissions();
+        renderViva();
+        renderDashboard();
+        toast('已导入进度：只接受本页已知的任务与口试编号');
+      } catch (error) {
+        toast('导入失败：不是有效的进度文件');
+      }
+    };
+    reader.onerror = () => toast('导入失败：文件无法读取');
+    reader.readAsText(file);
+  }
+
+  // ---------- events ----------
+  const routeApp = $('#route-app');
+  const projectsApp = $('#projects-app');
+  const vivaApp = $('#viva-app');
+  const dashboard = $('#dashboard');
+
+  routeApp.addEventListener('click', (event) => {
+    const trackButton = event.target.closest('[data-track]');
+    if (trackButton) {
+      const next = trackButton.dataset.track;
+      if (!trackIds.includes(next)) return;
+      state.track = next;
+      saveState();
+      renderRoute();
+      syncMissionFocus();
+      toast(`已切换到 ${DATA.tracks[next].short} 方向`);
+      return;
+    }
+    const hoursButton = event.target.closest('[data-hours]');
+    if (hoursButton) {
+      const next = Number(hoursButton.dataset.hours);
+      if (!DATA.hoursOptions.includes(next)) return;
+      state.hours = next;
+      saveState();
+      renderRoute();
+      toast(`已按每周 ${next} 小时估算`);
+    }
+  });
+
+  projectsApp.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-project-filter]');
+    if (!button) return;
+    projectFilter = button.dataset.projectFilter;
+    syncProjectFilter();
+  });
+
+  vivaApp.addEventListener('click', (event) => {
+    const randomButton = event.target.closest('[data-action="random-viva"]');
+    if (randomButton) {
+      randomViva();
+      return;
+    }
+    const rateButton = event.target.closest('[data-viva-rate]');
+    if (!rateButton) return;
+    const id = rateButton.dataset.vivaRate;
+    const rating = rateButton.dataset.rating;
+    if (!validViva.has(id) || (rating !== 'ok' && rating !== 'stuck')) return;
+    state.viva[id] = rating;
+    saveState();
+    syncVivaUI();
+    toast(`${id} 已标记：${rating === 'ok' ? '能讲清' : '还卡住'}`);
+  });
+
+  dashboard.addEventListener('click', (event) => {
+    const actionButton = event.target.closest('[data-action]');
+    if (!actionButton) return;
+    const action = actionButton.dataset.action;
+    if (action === 'export') exportProgress();
+    if (action === 'import') {
+      const input = document.getElementById('import-file');
+      if (input) input.click();
+    }
+    if (action === 'reset') {
+      if (window.confirm('清空全部证据勾选、口试自评与路线选择？此操作不可撤销。')) resetAll();
+    }
+  });
+
+  document.addEventListener('change', (event) => {
+    const target = event.target;
+    if (target && target.matches && target.matches('input[data-check]')) {
+      const id = target.dataset.check;
+      if (!validEvidence.has(id)) return;
+      if (target.checked) state.checks[id] = true;
+      else delete state.checks[id];
+      saveState();
+      syncProgressUI();
+      renderDashboard();
+      const mission = DATA.missions.find((m) => m.pass.some((p) => p.id === id));
+      if (mission) toast(`${mission.id} · 已存证 ${countEvidence()} / ${totalEvidence}`);
+      return;
+    }
+    if (target && target.id === 'import-file') {
+      const file = target.files && target.files[0];
+      importProgress(file);
+      target.value = '';
+    }
+  });
+
+  function openHashTarget() {
+    if (!location.hash || !location.hash.startsWith('#mission-')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === 'DETAILS') target.open = true;
+  }
+  window.addEventListener('hashchange', () => window.setTimeout(openHashTarget, 0));
+
+  // ---------- boot ----------
+  renderLayers();
+  renderRoute();
+  renderRoadmapStrip();
+  renderMissions();
+  renderProjects();
+  renderFrontiers();
+  renderViva();
+  renderCareers();
+  syncProgressUI();
+  renderDashboard();
+  window.setTimeout(openHashTarget, 0);
+
+  if (!storageWorks) toast('浏览器禁用了本地存储：进度只在当前页面有效，请及时导出');
+})();
+
+</script>
+</body>
+</html>

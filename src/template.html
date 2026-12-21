@@ -1,0 +1,173 @@
+<!doctype html>
+<!-- Generated from src/ by scripts/build.py. Edit the sources, not this file. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>具身智能实操地图 · 从读到做的 13 个任务</title>
+<meta name="description" content="从大一零基础到能投递具身智能岗位：13 个可验收任务、24 道口试、15 个开放项目与可勾选的实操证据。单文件离线交互学习地图。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23124c43'/%3E%3Cpath d='M15 45V19h13c10 0 15 5 15 13s-5 13-15 13H15zm10-8h4c4 0 6-2 6-5s-2-5-6-5h-4v10z' fill='%23f4f0e6'/%3E%3Ccircle cx='48' cy='18' r='5' fill='%23f2c659'/%3E%3C/svg%3E">
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="具身智能实操地图，回到顶部">
+      <span class="brand-glyph" aria-hidden="true">具</span>
+      <span class="brand-copy"><strong>具身智能 · 实操地图</strong><small>FIELD MANUAL / 2026.12</small></span>
+    </a>
+    <nav class="topnav" aria-label="页面导航">
+      <a href="#route">路线</a>
+      <a href="#missions">任务</a>
+      <a href="#projects">项目</a>
+      <a href="#frontier">前沿</a>
+      <a href="#viva">口试</a>
+      <a href="#career">作品</a>
+    </nav>
+    <div class="progress-pill" title="过关证据的勾选数量；进度只保存在当前浏览器">
+      <span class="label-long">已存证</span><b data-nav-done>0</b><span class="sep">/</span><span data-total-evidence>26</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="idx">00</span> Embodied intelligence · a field guide for builders</p>
+          <h1>把具身智能，<br>学成一门<em>手艺</em>。</h1>
+          <p class="hero-lede">具身智能，就是让有身体（真实或仿真）的智能体，在约束下看见、决策、行动，再用反馈修正。下面这条路线带你从大一零基础，到能投递、能面试、能把策略送进真实世界；它不是一张“读完就变强”的论文清单，而是一条由<strong>问题、约束、解法、动手交付和可核验证据</strong>串起来的闭环路线：13 个编号任务（M01–M13），约 486 个核心投入小时，再加上你亲自跑出来的结果。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#route">规划我的路线 <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="#mission-M01">直接从 M01 开始</a>
+          </div>
+          <p class="hero-note">单文件 · 可离线 · 进度只存在本机 · 信息快照 2026-12-21</p>
+        </div>
+
+        <aside class="start-card" aria-label="路线速览">
+          <div class="start-card-head">
+            <span class="k">路线速览 / At a glance</span>
+            <span class="date">FIELD MANUAL 2026.12</span>
+          </div>
+          <h2>从闭环，到作品</h2>
+          <p class="sub">通用路线，不假设你的学校、专业、设备或阅读清单。</p>
+          <div class="loop" aria-hidden="true"><span>世界</span><span>观测</span><span>策略</span><span>动作</span><span>再看</span></div>
+          <dl class="start-stats">
+            <div class="start-stat"><dt><b>13</b><small>个</small></dt><dd>编号任务：从坐标、控制与强化学习，走到示范学习、视觉—语言—动作模型（Vision-Language-Action model, VLA）、仿真到现实（Simulation-to-Reality, Sim2Real）与真机</dd></div>
+            <div class="start-stat"><dt><b>486</b><small>h</small></dt><dd>核心投入估算：只用于排期，不是能力保证；补课、等设备与求职另算</dd></div>
+            <div class="start-stat"><dt><b>26</b><small>条</small></dt><dd>可勾选的过关证据：每条都要有代码、日志、图表、视频或现场解释作支撑</dd></div>
+          </dl>
+          <p class="start-card-foot">不先问“我读过什么”，而问“我能交付什么”。从 <b>M01</b> 开始，一路把证据攒到 <b>M13</b>。</p>
+        </aside>
+      </div>
+
+      <div class="truth-strip" aria-label="三个设计原则">
+        <article class="truth"><span class="n">01 / 顺序</span><h3>先闭环，再堆模型</h3><p>先让控制、强化学习与评测跑通，再学示范学习和基础模型。每关先交最小闭环，再补理论深度。</p></article>
+        <article class="truth"><span class="n">02 / 证据</span><h3>每条能力都要有产物</h3><p>不能只写“了解”或“熟悉”。代码、实验曲线、失败视频、真机日志，或者当场讲清的推导，才是可以查的证据。</p></article>
+        <article class="truth"><span class="n">03 / 竞争力</span><h3>作品比书单更响</h3><p>一个可复现旗舰仓库、一次诚实的迁移报告、一段演示、能扛住追问的口试，把“我学过”变成别人能核验的证据。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="route">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">01</span> Route builder</p>
+        <h2>先选方向，再算一笔诚实的投入账</h2>
+        <p>三条方向共用同一套 13 关主干，不跳过控制、学习、迁移与交付；选择只改变“哪些任务加练、旗舰作品怎么选题”。时间是排期估算，不是能力保证。</p>
+      </div>
+      <div id="route-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">02</span> Capability stack</p>
+        <h2>五层能力栈：从世界的约束，到可复核的证据</h2>
+        <p>遇到一个新名词时，把它放回这五层里的某一层、再问它替哪一层补了什么缺口。这样你记住的不是一串方法名，而是一张有因果关系的图。</p>
+      </div>
+      <div id="layers"></div>
+    </div>
+  </section>
+
+  <section class="section" id="missions">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">03</span> Thirteen missions</p>
+        <h2>13 个任务，把“知道”改写成“做到”</h2>
+        <p>每张卡都按同一口径展开：真实问题 → 面试会问什么 → 约束 → 公开解法与边界 → 动手交付 → 口语化验收证据。先按编号走，再按你的岗位方向加练；不必一次把所有细节背完。</p>
+      </div>
+      <div id="roadmap-strip" class="roadmap-strip" aria-label="十三个任务快速跳转"></div>
+      <div id="missions-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">04</span> Open projects</p>
+        <h2>开放项目：用真的代码库练，不用模拟的玩具题</h2>
+        <p>下面 15 个入口按学习梯度选，不按 star 数。标签会提醒你是否需要中央处理器（Central Processing Unit, CPU）、GPU 或真实硬件；不要全部安装，每个阶段最多主用一个，其他留作对照。项目能力与门槛按 2026-12-21 读到的官方 README 概述；安装前以最新文档为准。</p>
+      </div>
+      <div id="projects-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="frontier">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">05</span> Frontier compass</p>
+        <h2>前沿不是名词竞赛，是七条还没结案的争论</h2>
+        <p>这一领域有很多相邻但不同的问题。下面用“现在已经有什么 / 还没解决什么”来压缩常见争论，不重复摘要；每条都指回能让你亲手碰它的任务。</p>
+      </div>
+      <div id="frontiers"></div>
+    </div>
+  </section>
+
+  <section class="section" id="viva">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">06</span> Oral defense</p>
+        <h2>先别翻答案：24 道口试，测的是能不能当场讲清</h2>
+        <p>每道题先自己用 60–90 秒回答，再看答题骨架。不要背逐字答案；能用自己的话给出定义、条件、代价和一个例子，才算“能讲清”。判断结果只保存在本机，供你复盘。</p>
+      </div>
+      <div id="viva-app"></div>
+    </div>
+  </section>
+
+  <section class="section" id="career">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow"><span class="idx">07</span> Proof &amp; applications</p>
+        <h2>把作品变成面试通行证，而不是“我学过”</h2>
+        <p>“竞争性”不是修完一门课，而是能在某一类岗位上拿出可核验的信号。下面是四种常见岗位族的准备重点；具体公司会看论文、实习、学历、开源和团队匹配，本页不作录用保证。</p>
+      </div>
+      <div id="careers"></div>
+      <div id="dashboard"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p><b>证据与边界。</b>本页是通用学习路线，不假设读者的学校、专业、设备或阅读经历，也不以读过哪些材料来定义起点；起点由你的先修水平、设备条件和目标岗位决定。项目能力与硬件门槛依据 2026-12-21 获取的官方 README / 主页概述，未声称本页作者复现过这些项目。486 小时与周数是排期估算，不含补课、等设备、算力排队和求职时间，不构成录用保证或安全认证。项目接口、安装方式和资源要求会变，以你打开时的官方文档为准。<br><b>使用方式。</b>页面无外部依赖；进度存在当前浏览器的本地存储。换设备前用页面底部“导出进度”带走 JSON。</p>
+    </div>
+    <div class="footer-mark" aria-hidden="true">具身<br>手册<small>READ · BUILD · DEFEND</small></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="guide-data" type="application/json">
+__DATA__
+</script>
+<script>
+__APP__
+</script>
+</body>
+</html>

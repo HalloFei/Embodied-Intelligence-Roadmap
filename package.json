@@ -1,0 +1,19 @@
+{
+  "name": "embodied-intelligence-roadmap",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A single-file, offline, interactive roadmap from first principles to an applied embodied-intelligence portfolio.",
+  "author": {
+    "name": "HalloFei",
+    "email": "121614233+HalloFei@users.noreply.github.com",
+    "url": "https://github.com/HalloFei"
+  },
+  "license": "MIT",
+  "scripts": {
+    "build": "python scripts/build.py",
+    "check:dist": "python scripts/build.py --check",
+    "test:unit": "python -m unittest discover -s tests -p \"test_*.py\" -v",
+    "test:browser": "node tests/browser_check.cjs",
+    "test": "npm run check:dist && npm run test:unit && npm run test:browser"
+  }
+}
