@@ -4,6 +4,8 @@
 
 **作者：HalloFei** · GitHub：[@HalloFei](https://github.com/HalloFei) · 当前版本：`0.1.0` · 内容快照：2026-12-21
 
+**仓库：**[HalloFei/Embodied-Intelligence-Roadmap](https://github.com/HalloFei/Embodied-Intelligence-Roadmap)
+
 [**打开发布版 →**](dist/index.html)
 
 ---
@@ -121,7 +123,7 @@ embodied-intelligence-roadmap/
 
 - **路线罗盘**：3 个方向 × 4 档每周投入时间，实时估算完成周数（核心 486 小时）并标出加练任务。
 - **能力栈与 13 个任务**：可展开的 `details` 卡片，带有面试问题、解法光谱、动手步骤、外部项目链接与勾选证据。
-- **开放项目库**：15 个项目，可按仿真/迁移、强化学习、示范学习、基础模型、评测筛选。
+- **开放项目库**：15 个项目，可按仿真/迁移、强化学习、示范学习、基础模型、真机部署、评测筛选。
 - **口试模式**：24 道题，可先自答再展开答题骨架，自评“能讲清 / 还卡住”，随机抽题。
 - **我的证据板**：证据勾选、路线选择与口试自评保存在浏览器 `localStorage`；支持导入、导出、清空。
 - **移动端与打印**：390px 宽视口布局通过浏览器测试；内置打印样式。
@@ -133,20 +135,25 @@ embodied-intelligence-roadmap/
 - 页面没有埋点或网络上报。进度只存在读者自己的浏览器本地存储中，不会同步，也不会回传给作者。
 - 部分聊天/文档软件的“HTML 内嵌预览”会禁用 JavaScript；请用“下载后打开”，或压缩为 zip 发送。
 
-## 发布到 GitHub Pages（可选）
+## GitHub 远端与 Pages
 
-仓库初始化在本地，尚未添加远端。想公开在线版本时：
+仓库已推送到 [HalloFei/Embodied-Intelligence-Roadmap](https://github.com/HalloFei/Embodied-Intelligence-Roadmap)，默认分支为 `main`。新鲜克隆后可以直接继续开发：
 
-1. 在 GitHub 上创建空仓库 `HalloFei/embodied-intelligence-roadmap`（不要勾选自动生成 README）。
-2. 在本地推送（HTTPS 或 SSH 地址按你的 GitHub 配置替换）：
+```bash
+git clone https://github.com/HalloFei/Embodied-Intelligence-Roadmap.git
+cd Embodied-Intelligence-Roadmap
+npm test
+```
 
-   ```bash
-   git remote add origin git@github.com:HalloFei/embodied-intelligence-roadmap.git
-   git push -u origin main
-   ```
+日常提交并推送：
 
-3. 打开 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**。
-4. 推送到 `main` 后，工作流 `.github/workflows/ci-pages.yml` 会先运行构建校验、数据测试与浏览器测试；通过后把 `dist/` 发布为 Pages 站点。也可以在 Actions 页面手动触发 `Test and deploy Pages`。
+```bash
+git add .
+git commit -m "docs: describe your change"
+git push
+```
+
+**启用在线页面（一次性设置）：** 打开仓库的 **Settings → Pages → Build and deployment**，把 **Source** 设为 **GitHub Actions**。之后推送到 `main` 时，工作流 `.github/workflows/ci-pages.yml` 会先运行构建校验、单元测试与浏览器测试，通过后把 `dist/` 发布为 Pages 站点（`https://hallofei.github.io/Embodied-Intelligence-Roadmap/`）。也可以在 Actions 页面手动触发 `Test and deploy Pages`。
 
 如果只想分享文件，不需要部署；Pages 只是可选的分发方式。
 
